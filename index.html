@@ -293,6 +293,12 @@
       transform: translateY(-1px);
     }
 
+    .submit-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
     .submit-btn i {
       color: #ffffff !important;
       font-size: 1.2rem;
@@ -448,10 +454,10 @@
     <!-- Form -->
     <div class="form-wrapper">
       <div id="successMessage" class="success-message">
-        <i class="fas fa-check-circle"></i> Formulário enviado com sucesso! Em breve entraremos em contato.
+        <i class="fas fa-check-circle"></i>  Ficha enviada! Receberemos no email em breve.
       </div>
 
-      <form id="anamneseForm">
+      <form id="anamneseForm" action="https://formspree.io/f/mvgrqebw" method="POST">
         
         <!-- Dados Pessoais -->
         <div class="section-title">
@@ -476,8 +482,8 @@
           </div>
 
           <div class="form-group">
-            <label><i class="fas fa-envelope"></i> Email</label>
-            <input type="email" name="email" placeholder="seu@email.com">
+            <label><i class="fas fa-envelope"></i> Email *</label>
+            <input type="email" name="_replyto" required placeholder="seu@email.com">
           </div>
 
           <div class="form-group">
@@ -496,23 +502,23 @@
           <label>Selecione seus objetivos principais:</label>
           <div class="options-grid">
             <div class="option-item">
-              <input type="checkbox" name="objetivo" value="Hipertrofia" id="obj1">
+              <input type="checkbox" name="objetivo[]" value="Hipertrofia" id="obj1">
               <label for="obj1">Hipertrofia</label>
             </div>
             <div class="option-item">
-              <input type="checkbox" name="objetivo" value="Emagrecimento" id="obj2">
+              <input type="checkbox" name="objetivo[]" value="Emagrecimento" id="obj2">
               <label for="obj2">Emagrecimento</label>
             </div>
             <div class="option-item">
-              <input type="checkbox" name="objetivo" value="Condicionamento" id="obj3">
+              <input type="checkbox" name="objetivo[]" value="Condicionamento" id="obj3">
               <label for="obj3">Condicionamento</label>
             </div>
             <div class="option-item">
-              <input type="checkbox" name="objetivo" value="Fortalecimento" id="obj4">
+              <input type="checkbox" name="objetivo[]" value="Fortalecimento" id="obj4">
               <label for="obj4">Fortalecimento</label>
             </div>
             <div class="option-item">
-              <input type="checkbox" name="objetivo" value="Reabilitação" id="obj5">
+              <input type="checkbox" name="objetivo[]" value="Reabilitação" id="obj5">
               <label for="obj5">Reabilitação</label>
             </div>
           </div>
@@ -581,7 +587,7 @@
 
           <div class="form-group">
             <label><i class="fas fa-clock"></i> Tempo estimativo por treino</label>
-            <input type="text" name="tempo_estimativo_treino" placeholder="Ex: 30’, 1hora">
+            <input type="text" name="tempo_estimativo_treino" placeholder="Ex: 30', 1hora">
           </div>
         </div>
 
@@ -600,27 +606,27 @@
           <label>Possui alguma condição de saúde?</label>
           <div class="options-grid">
             <div class="option-item">
-              <input type="checkbox" name="doenca" value="Hipertensão" id="doenca1">
+              <input type="checkbox" name="doenca[]" value="Hipertensão" id="doenca1">
               <label for="doenca1">Hipertensão</label>
             </div>
             <div class="option-item">
-              <input type="checkbox" name="doenca" value="Diabetes" id="doenca2">
+              <input type="checkbox" name="doenca[]" value="Diabetes" id="doenca2">
               <label for="doenca2">Diabetes</label>
             </div>
             <div class="option-item">
-              <input type="checkbox" name="doenca" value="Cardíaco" id="doenca3">
+              <input type="checkbox" name="doenca[]" value="Cardíaco" id="doenca3">
               <label for="doenca3">Problemas cardíacos</label>
             </div>
             <div class="option-item">
-              <input type="checkbox" name="doenca" value="Respiratório" id="doenca4">
+              <input type="checkbox" name="doenca[]" value="Respiratório" id="doenca4">
               <label for="doenca4">Problemas respiratórios</label>
             </div>
             <div class="option-item">
-              <input type="checkbox" name="doenca" value="Hérnia" id="doenca5">
+              <input type="checkbox" name="doenca[]" value="Hérnia" id="doenca5">
               <label for="doenca5">Hérnia</label>
             </div>
             <div class="option-item">
-              <input type="checkbox" name="doenca" value="Articular" id="doenca6">
+              <input type="checkbox" name="doenca[]" value="Articular" id="doenca6">
               <label for="doenca6">Problemas articulares</label>
             </div>
           </div>
@@ -675,70 +681,23 @@
   </div>
 
   <script>
-const form = document.getElementById('anamneseForm');
-const successMessage = document.getElementById('successMessage');
+    // Formspree + UX improvements
+    const form = document.getElementById('anamneseForm');
+    const successMessage = document.getElementById('successMessage');
+    const submitBtn = form.querySelector('button[type="submit"]');
 
-form.addEventListener('submit', async (event) => {
-  event.preventDefault();
-
-  const formData = new FormData(form);
-
-  const payload = {
-    nome: formData.get('nome'),
-    nascimento: formData.get('nascimento'),
-    idade: formData.get('idade') ? Number(formData.get('idade')) : null,
-    email: formData.get('email') || null,
-    peso: formData.get('peso') ? Number(formData.get('peso')) : null,
-
-    objetivos: formData.getAll('objetivo'),
-    objetivoOutros: formData.get('objetivo_outros') || null,
-
-    praticouAtividade: formData.get('atividade'),
-    atividadeQuais: formData.get('atividade_quais') || null,
-    atividadeTempo: formData.get('atividade_tempo') || null,
-
-    tempoTreino: formData.get('tempo_treino') || null,
-    frequencia: formData.get('frequencia') || null,
-    tempoEstimativoTreino: formData.get('tempo_estimativo_treino') || null,
-
-    remedio: formData.get('remedio') || null,
-    doencas: formData.getAll('doenca'),
-    herniaLocal: formData.get('hernia_local') || null,
-    articularLocal: formData.get('articular_local') || null,
-
-    observacoes: formData.get('observacoes') || null,
-  };
-
-  try {
-    const response = await fetch('http://187.87.139.30:8585/api/anamnese', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(payload)
+    form.addEventListener('submit', function(e) {
+      // Formspree handles submission
+      // Add loading state
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+      submitBtn.disabled = true;
+      
+      // Show success after delay (Formspree redirect handled automatically)
+      setTimeout(() => {
+        successMessage.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 1500);
     });
-
-    if (!response.ok) {
-      const err = await response.json();
-      console.error(err);
-      alert('Erro ao enviar ficha. Tente novamente.');
-      return;
-    }
-
-    successMessage.style.display = 'block';
-    form.reset();
-
-    setTimeout(() => {
-      successMessage.style.display = 'none';
-    }, 5000);
-
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-
-  } catch (error) {
-    console.error(error);
-    alert('Erro de conexão com o servidor.');
-  }
-});
-</script>
+  </script>
 </body>
 </html>
