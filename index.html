@@ -2,702 +2,1489 @@
 <html lang="pt-br">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="./img/icon-novo.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="icon" href="./img/Icon-new.png">
   <title>Ficha de Anamnese - Pedro Eduardo Personal Trainer</title>
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/brands.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/fontawesome.min.css">
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    i, .fa, .fas, .far, .fal, .fab {
-      color: inherit !important;
-    }
-
     :root {
-      --primary-color: #000000;
-      --primary-dark: #1a1a1a;
-      --primary-light: #333333;
-      --text-dark: #000000;
-      --text-medium: #333333;
-      --text-light: #666666;
-      --bg-light: #f5f5f5;
-      --bg-white: #ffffff;
-      --border-color: #d0d0d0;
-      --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
-      --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
-      --shadow-lg: 0 8px 32px rgba(0,0,0,0.16);
-      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --black: #0A0A0A;
+      --white: #FFFFFF;
+      --g1: #F7F7F5;
+      --g2: #E6E6E3;
+      --g3: #EFEFEC;
+      --muted: #6E6E6A;
+      --ph: #9A9A96;
+      --r-field: 16px;
+      --r-card: 22px;
+      --ease: cubic-bezier(.2, .8, .2, 1);
+      --pad: 22px;
     }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    html, body { height: 100%; }
 
     body {
       font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
-      color: var(--text-dark);
-      line-height: 1.6;
-      min-height: 100vh;
-      padding: 20px;
+      color: var(--black);
+      background: var(--g3);
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+      overflow: hidden;
     }
 
-    .container {
-      max-width: 900px;
+    button, input, textarea { font: inherit; color: inherit; }
+    button { background: none; border: 0; cursor: pointer; }
+
+    /* ---------- APP SHELL ---------- */
+    .app {
+      position: relative;
+      height: 100vh;
+      height: 100dvh;
+      max-width: 480px;
       margin: 0 auto;
-      background: var(--bg-white);
-      border-radius: 24px;
-      box-shadow: var(--shadow-lg);
-      overflow: hidden;
-      animation: fadeInUp 0.6s ease-out;
-    }
-
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Header Section */
-    .header {
-      background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
-      padding: 50px 30px;
-      text-align: center;
-      position: relative;
+      background: var(--white);
       overflow: hidden;
     }
 
-    .header::before {
-      content: '';
+    @media (min-width: 520px) {
+      .app { box-shadow: 0 0 0 1px var(--g2), 0 30px 80px rgba(0,0,0,.08); }
+    }
+
+    .screen { position: absolute; inset: 0; }
+    .dark { background: var(--black); color: var(--white); }
+
+    .logo { display: block; width: auto; object-fit: contain; }
+    .on-dark { filter: brightness(0) invert(1); }
+
+    /* "P" de fundo */
+    .wm {
       position: absolute;
-      top: -50%;
-      right: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
-      animation: pulse 8s ease-in-out infinite;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
     }
 
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.1); }
-    }
-
-    .logo-container {
-      position: relative;
-      z-index: 1;
-      margin-bottom: 25px;
-    }
-
-    .logo {
-      max-width: 280px;
-      height: auto;
-      filter: drop-shadow(0 4px 12px rgba(255,255,255,0.2));
-      transition: var(--transition);
-    }
-
-    .logo:hover {
-      transform: scale(1.05);
-    }
-
-    .header h1 {
-      color: var(--bg-white);
-      font-size: 2.2rem;
+    /* Texto pequeno em maiúscula: sem espaçamento entre letras */
+    .eyebrow {
+      font-size: 12px;
       font-weight: 700;
-      margin-top: 20px;
-      position: relative;
-      z-index: 1;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      letter-spacing: 0;
+      text-transform: uppercase;
+      color: var(--muted);
     }
 
-    .header p {
-      color: rgba(255,255,255,0.85);
-      font-size: 1rem;
-      margin-top: 10px;
-      font-weight: 300;
-      position: relative;
-      z-index: 1;
+    .title {
+      font-weight: 800;
+      font-size: 34px;
+      line-height: 1.08;
+      letter-spacing: -.035em;
     }
 
-    /* Form Section */
-    .form-wrapper {
-      padding: 50px 40px;
+    .sub { font-size: 15px; color: var(--muted); margin-top: 6px; }
+
+    /* Entrada de tela: sobe 16px com fade */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: none; }
+    }
+    .play .rise {
+      animation: rise .6s var(--ease) both;
+      animation-delay: calc(var(--i, 0) * 70ms);
     }
 
-    .section-title {
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: var(--text-dark);
-      margin-bottom: 30px;
-      padding-bottom: 15px;
-      border-bottom: 3px solid var(--primary-color);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .section-title i {
-      color: #000000 !important;
-      font-size: 1.3rem;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 25px;
-      margin-bottom: 35px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .form-group.full-width {
-      grid-column: 1 / -1;
-    }
-
-    label {
-      font-weight: 500;
-      color: var(--text-medium);
-      margin-bottom: 8px;
-      font-size: 0.95rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    label i {
-      color: #000000 !important;
-      font-size: 0.9rem;
-    }
-
-    input[type="text"],
-    input[type="email"],
-    input[type="number"],
-    input[type="date"],
-    textarea,
-    select {
+    /* ---------- BOTÕES ---------- */
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
       width: 100%;
-      padding: 14px 16px;
-      border: 2px solid var(--border-color);
-      border-radius: 12px;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.95rem;
-      color: var(--text-dark);
-      background: var(--bg-light);
-      transition: var(--transition);
-      outline: none;
-    }
-
-    input:focus,
-    textarea:focus,
-    select:focus {
-      border-color: var(--primary-color);
-      background: var(--bg-white);
-      box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.05);
-      transform: translateY(-2px);
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 100px;
-    }
-
-    /* Checkbox and Radio Groups */
-    .options-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .option-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 16px;
-      background: var(--bg-light);
-      border: 2px solid var(--border-color);
-      border-radius: 10px;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .option-item:hover {
-      border-color: var(--primary-color);
-      background: rgba(0, 0, 0, 0.03);
-      transform: translateX(4px);
-    }
-
-    .option-item input[type="checkbox"],
-    .option-item input[type="radio"] {
-      width: 20px;
-      height: 20px;
-      cursor: pointer;
-      accent-color: var(--primary-color);
-    }
-
-    .option-item label {
-      margin: 0;
-      cursor: pointer;
-      font-weight: 400;
-      flex: 1;
-    }
-
-    .option-item input[type="text"] {
-      margin-top: 8px;
-      padding: 8px 12px;
-      font-size: 0.9rem;
-    }
-
-    /* Submit Button */
-    .submit-container {
-      margin-top: 40px;
-      text-align: center;
-    }
-
-    .submit-btn {
-      background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
-      color: white;
-      border: none;
-      padding: 16px 60px;
-      font-size: 1.1rem;
-      font-weight: 600;
-      border-radius: 50px;
-      cursor: pointer;
-      transition: var(--transition);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .submit-btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-      background: linear-gradient(135deg, #333333 0%, #000000 100%);
-    }
-
-    .submit-btn:active {
-      transform: translateY(-1px);
-    }
-
-    .submit-btn:disabled {
-      opacity: 0.7;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .submit-btn i {
-      color: #ffffff !important;
-      font-size: 1.2rem;
-    }
-
-    /* Footer */
-    footer {
-      background: linear-gradient(135deg, #000000 0%, #0d0d0d 100%);
-      color: white;
-      padding: 40px 30px;
-      text-align: center;
-    }
-
-    .social-icons {
-      display: flex;
-      justify-content: center;
-      gap: 25px;
-      margin-bottom: 20px;
-    }
-
-    .social-link {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 55px;
-      height: 55px;
-      background: rgba(255,255,255,0.1);
-      border-radius: 50%;
-      color: white;
-      font-size: 1.5rem;
-      transition: var(--transition);
+      min-height: 54px;
+      border-radius: 999px;
+      font-size: 17px; font-weight: 700;
+      letter-spacing: -.01em;
       text-decoration: none;
-      backdrop-filter: blur(10px);
+      transition: transform .15s var(--ease), background .2s var(--ease), opacity .2s;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn svg { width: 20px; height: 20px; flex: none; transition: transform .25s var(--ease); }
+    .btn:hover .arrow { transform: translateX(4px); }
+    .btn:disabled { opacity: .55; cursor: progress; }
+
+    .btn-black { background: var(--black); color: var(--white); box-shadow: 0 10px 28px rgba(10,10,10,.18); }
+    .btn-white { background: var(--white); color: var(--black); }
+    .btn-line  { border: 1.5px solid rgba(255,255,255,.22); color: var(--white); font-weight: 500; }
+    .btn-line:hover { border-color: rgba(255,255,255,.5); }
+
+    .credit {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      font-size: 12px; color: rgba(255,255,255,.55);
+    }
+    .credit img { height: 34px; }
+
+    /* ---------- 1. ABERTURA ---------- */
+    .intro {
+      display: flex; flex-direction: column;
+      padding: max(24px, env(safe-area-inset-top)) var(--pad) max(20px, env(safe-area-inset-bottom));
+      overflow: hidden;
+    }
+    .intro .wm {
+      width: 118%;
+      max-width: 560px;
+      right: -38%;
+      top: 9%;
+      opacity: .07;
+    }
+    .intro-top {
+      position: relative; z-index: 1;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .intro-top .logo { height: 38px; }
+    .cref { font-size: 11px; color: rgba(255,255,255,.55); letter-spacing: 0; }
+
+    .intro-body { position: relative; z-index: 1; margin-top: auto; }
+    .intro .eyebrow { color: rgba(255,255,255,.6); }
+    .intro h1 {
+      font-weight: 800;
+      font-size: clamp(40px, 12.5vw, 50px);
+      line-height: 1.02;
+      letter-spacing: -.04em;
+      margin: 10px 0 16px;
+    }
+    .intro p.lead { font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.72); }
+
+    .chips { display: flex; gap: 8px; margin: 22px 0 30px; flex-wrap: wrap; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 10px;
+      min-height: 36px; padding: 0 16px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 999px;
+      font-size: 13px;
+    }
+    .chip svg { width: 15px; height: 15px; }
+
+    .intro .credit { margin-top: 22px; }
+
+    /* ---------- FLUXO DE ETAPAS ---------- */
+    .flow { display: grid; grid-template-rows: auto 1fr auto; background: var(--white); }
+    .flow .wm { width: 330px; right: -110px; top: 136px; opacity: .03; }
+
+    .topbar {
+      position: relative; z-index: 2;
+      padding: max(14px, env(safe-area-inset-top)) var(--pad) 0;
+      background: var(--white);
+    }
+    .topbar-row { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; height: 48px; }
+    .back {
+      width: 44px; height: 44px; border-radius: 999px;
+      background: var(--g3);
+      display: grid; place-items: center;
+      transition: transform .15s var(--ease), background .2s;
+    }
+    .back:hover { background: var(--g2); }
+    .back:active { transform: scale(.94); }
+    .back svg { width: 18px; height: 18px; }
+    .topbar .logo { height: 28px; margin: 0 auto; }
+    .count { text-align: right; font-size: 13px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    .bar { height: 4px; border-radius: 999px; background: var(--g3); margin-top: 18px; overflow: hidden; }
+    .bar span {
+      display: block; height: 100%; width: 0;
+      background: var(--black); border-radius: inherit;
+      transition: width .4s var(--ease);
     }
 
-    .social-link:hover {
-      background: rgba(255,255,255,0.2);
-      transform: translateY(-5px) scale(1.1);
-      box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2);
+    .stage { position: relative; overflow: hidden; z-index: 1; }
+
+    .step {
+      position: absolute; inset: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding: 30px var(--pad) 28px;
+    }
+    .step-head { margin-bottom: 22px; }
+    .step-head .title { margin-top: 8px; }
+
+    .cta {
+      position: relative; z-index: 2;
+      padding: 12px var(--pad) max(16px, env(safe-area-inset-bottom));
+      background: linear-gradient(to bottom, rgba(255,255,255,0), var(--white) 30%);
+    }
+    .cta .note { text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 12px; }
+    .cta .send-err {
+      font-size: 13px; font-weight: 500; text-align: center;
+      margin-bottom: 10px;
     }
 
-    .footer-text {
-      color: rgba(255,255,255,0.8);
-      font-size: 0.95rem;
-      font-weight: 300;
+    /* ---------- CAMPOS ---------- */
+    .field { margin-bottom: 18px; }
+    .field:last-child { margin-bottom: 0; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .label {
+      display: block;
+      font-size: 14.5px; font-weight: 700;
+      letter-spacing: -.01em;
+      margin-bottom: 10px;
     }
 
-    .footer-text strong {
-      color: white;
-      font-weight: 500;
+    .control {
+      display: block;
+      width: 100%;
+      min-height: 52px;
+      padding: 13px 18px;
+      border: 1px solid var(--g2);
+      border-radius: var(--r-field);
+      background: var(--g1);
+      font-size: 16px; /* evita zoom no iOS */
+      outline: none;
+      -webkit-appearance: none; appearance: none;
+      transition: border-color .2s var(--ease), background .2s var(--ease), box-shadow .2s var(--ease);
+    }
+    .control::placeholder { color: var(--ph); }
+    .control:focus { background: var(--white); border-color: var(--black); box-shadow: 0 0 0 3px rgba(10,10,10,.08); }
+    .control[readonly] { background: var(--g3); border-color: var(--g3); color: var(--muted); }
+    .control[readonly]:focus { box-shadow: none; }
+    textarea.control { min-height: 118px; resize: none; line-height: 1.5; }
+
+    .suffix { position: relative; }
+    .suffix .control { padding-right: 54px; }
+    .suffix > span {
+      position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
+      font-size: 15px; font-weight: 700; color: var(--muted); pointer-events: none;
     }
 
-    /* Success Message */
-    .success-message {
-      display: none;
-      background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
-      color: white;
-      padding: 20px;
-      border-radius: 12px;
-      margin-bottom: 30px;
+    /* Data com ícone de calendário */
+    .date { position: relative; }
+    .date .control {
+      padding-right: 48px; text-align: left; cursor: pointer;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .date .control:active { transform: scale(.98); }
+    .date.empty .control { color: var(--ph); }
+    .date svg {
+      position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+      width: 19px; height: 19px; pointer-events: none;
+    }
+
+    /* Erro */
+    .err {
+      display: none; align-items: center; gap: 7px;
+      margin-top: 8px;
+      font-size: 13px; font-weight: 600;
+    }
+    .err::before {
+      content: '!'; flex: none;
+      width: 17px; height: 17px; border-radius: 999px;
+      background: var(--black); color: var(--white);
+      display: grid; place-items: center;
+      font-size: 11px; font-weight: 800;
+    }
+    .field.invalid .err { display: flex; animation: rise .3s var(--ease) both; }
+    .field.invalid .control { border-color: var(--black); border-width: 1.5px; background: var(--white); }
+
+    /* ---------- OPÇÕES ---------- */
+    .opt { position: relative; display: block; }
+    .opt input {
+      position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none;
+    }
+    .opt .ui {
+      display: flex; align-items: center;
+      cursor: pointer; user-select: none;
+      border: 1px solid var(--g2);
+      background: var(--white);
+      transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease), transform .15s var(--ease);
+    }
+    .opt:active .ui { transform: scale(.97); }
+    .opt input:checked + .ui { background: var(--black); border-color: var(--black); color: var(--white); font-weight: 700; }
+    .opt input:focus-visible + .ui { outline: 2px solid var(--black); outline-offset: 2px; }
+
+    /* Cards de largura total (objetivos) */
+    .cards { display: grid; gap: 10px; margin-bottom: 22px; }
+    .card .ui {
+      min-height: 52px; padding: 0 16px 0 18px;
+      border-radius: 18px;
+      justify-content: space-between;
+      font-size: 15.5px; font-weight: 500;
+    }
+    .box {
+      flex: none; width: 22px; height: 22px;
+      border: 1.5px solid #CFCFCB; border-radius: 7px;
+      display: grid; place-items: center;
+      transition: background .2s var(--ease), border-color .2s var(--ease);
+    }
+    .box svg { width: 13px; height: 13px; opacity: 0; transform: scale(.5); transition: opacity .2s, transform .25s var(--ease); }
+    .opt input:checked + .ui .box { background: var(--white); border-color: var(--white); color: var(--black); }
+    .opt input:checked + .ui .box svg { opacity: 1; transform: none; }
+    .box.round { border-radius: 999px; }
+
+    /* Sim / Não grandes */
+    .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
+    .duo .ui {
+      min-height: 56px; padding: 0 16px 0 18px;
+      border-radius: 18px;
+      justify-content: space-between;
+      font-size: 16px; font-weight: 500;
+    }
+
+    /* Pílulas */
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill .ui {
+      min-height: 44px; padding: 0 16px;
+      border-radius: 999px;
+      font-size: 14.5px; gap: 6px;
+    }
+    .pill .tick { width: 0; overflow: hidden; display: inline-flex; transition: width .2s var(--ease); }
+    .pill .tick svg { width: 14px; height: 14px; flex: none; }
+    .pill input:checked + .ui .tick { width: 14px; }
+
+    /* Treinos por semana */
+    .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; }
+    .day .ui {
+      justify-content: center;
+      height: 48px;
+      border-radius: 14px;
+      font-size: 16px; font-weight: 700;
+    }
+
+    /* Blocos de hábitos */
+    .habit {
+      background: var(--g1);
+      border-radius: var(--r-card);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .habit .label { margin-bottom: 12px; }
+    .yn { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .yn .ui {
+      justify-content: center;
+      min-height: 46px;
+      border-radius: 14px;
+      font-size: 15px;
+    }
+    .habit .control { background: var(--white); }
+
+    /* Bloco preto (hérnia / articulares / pagamento) */
+    .dark-block {
+      background: var(--black); color: var(--white);
+      border-radius: var(--r-card);
+      padding: 18px 16px;
+    }
+    .dark-block .label { color: var(--white); }
+    .dark-block .pill .ui { background: transparent; border-color: rgba(255,255,255,.22); color: var(--white); }
+    .dark-block .pill input:checked + .ui { background: var(--white); border-color: var(--white); color: var(--black); }
+    .dark-block .control { background: #1A1A1A; border-color: #2A2A2A; color: var(--white); }
+    .dark-block .control:focus { border-color: var(--white); box-shadow: 0 0 0 3px rgba(255,255,255,.12); }
+    .dark-block .date.empty .control { color: #7A7A76; }
+    .dark-block .date svg { color: var(--white); }
+    .dark-block .field.invalid .control { border-color: var(--white); background: #1A1A1A; }
+    .dark-block .err::before { background: var(--white); color: var(--black); }
+
+    /* Campos condicionais: abrem com altura + fade */
+    .reveal {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows .35s var(--ease), opacity .3s var(--ease), margin .35s var(--ease);
+    }
+    .reveal > div { overflow: hidden; min-height: 0; }
+    .reveal.open { grid-template-rows: 1fr; opacity: 1; }
+    .habit .reveal.open { margin-top: 10px; }
+    .reveal.gap.open { margin-top: 14px; }
+    .reveal-in { padding-top: 2px; }
+
+    .divider { height: 1px; background: var(--g2); border: 0; margin: 22px 0; }
+
+    /* ---------- 9. FICHA ENVIADA ---------- */
+    .done {
+      overflow-y: auto;
+      padding: max(28px, env(safe-area-inset-top)) var(--pad) max(20px, env(safe-area-inset-bottom));
+      display: flex; flex-direction: column; align-items: center;
       text-align: center;
-      animation: slideDown 0.5s ease-out;
+    }
+    .done .logo { height: 38px; position: relative; z-index: 1; }
+
+    .rings { position: absolute; left: 50%; top: 160px; width: 0; height: 0; pointer-events: none; }
+    .rings i {
+      position: absolute; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.1);
+      transform: translate(-50%, -50%);
+    }
+    .rings i:nth-child(1) { width: 600px; height: 600px; top: 130px; }
+    .rings i:nth-child(2) { width: 820px; height: 820px; top: 230px; border-color: rgba(255,255,255,.07); }
+
+    .check {
+      position: relative; z-index: 1;
+      width: 92px; height: 92px; border-radius: 999px;
+      background: var(--white); color: var(--black);
+      display: grid; place-items: center;
+      margin: 44px 0 40px;
+      box-shadow: 0 0 0 14px rgba(255,255,255,.08), 0 0 0 28px rgba(255,255,255,.04);
+    }
+    .check svg { width: 40px; height: 40px; }
+    .check path { stroke-dasharray: 30; stroke-dashoffset: 0; }
+
+    @keyframes pop {
+      0%   { transform: scale(.4); opacity: 0; }
+      60%  { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+    @keyframes draw { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
+
+    .done.play .check { animation: pop .6s var(--ease) both; }
+    .done.play .check path { animation: draw .5s var(--ease) .35s both; }
+
+    .done .eyebrow { color: var(--white); position: relative; z-index: 1; }
+    .done h2 {
+      position: relative; z-index: 1;
+      font-weight: 800; font-size: clamp(27px, 8.1vw, 34px);
+      line-height: 1.08; letter-spacing: -.035em;
+      margin: 12px 0 14px;
+    }
+    .done h2:focus { outline: none; }
+    .done p.lead { position: relative; z-index: 1; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.68); max-width: 320px; }
+
+    .timeline {
+      position: relative; z-index: 1;
+      list-style: none; text-align: left;
+      width: 100%;
+      background: #151515;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--r-card);
+      padding: 14px 18px;
+      margin: 30px 0 auto;
+    }
+    .timeline li {
+      display: flex; align-items: center; gap: 12px;
+      padding: 7px 0;
+      font-size: 15px; color: rgba(255,255,255,.62);
+    }
+    .timeline .dot {
+      flex: none; width: 22px; height: 22px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.3);
+      display: grid; place-items: center;
+      font-size: 11px; font-weight: 700;
+    }
+    .timeline li.ok { color: var(--white); font-weight: 500; }
+    .timeline li.ok .dot { background: var(--white); border-color: var(--white); color: var(--black); }
+    .timeline li.ok .dot svg { width: 12px; height: 12px; }
+
+    @keyframes stepIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+    .done.play .timeline li { animation: stepIn .45s var(--ease) both; }
+    .done.play .timeline li:nth-child(1) { animation-delay: .75s; }
+    .done.play .timeline li:nth-child(2) { animation-delay: .95s; }
+    .done.play .timeline li:nth-child(3) { animation-delay: 1.15s; }
+
+    .done-actions { position: relative; z-index: 1; width: 100%; display: grid; gap: 10px; margin-top: 30px; }
+    .done-actions .fa-whatsapp { font-size: 20px; }
+    .done .credit { margin-top: 22px; position: relative; z-index: 1; }
+
+    /* ---------- SELETOR DE DATA ---------- */
+    .dp { position: absolute; inset: 0; z-index: 50; visibility: hidden; transition: visibility 0s .38s; }
+    .dp.open { visibility: visible; transition: none; }
+    .dp-scrim {
+      position: absolute; inset: 0;
+      background: rgba(10,10,10,.45);
+      opacity: 0; transition: opacity .3s var(--ease);
+    }
+    .dp.open .dp-scrim { opacity: 1; }
+    .dp-sheet {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      background: var(--white);
+      border-radius: 28px 28px 0 0;
+      padding: 10px var(--pad) max(22px, env(safe-area-inset-bottom));
+      transform: translateY(100%);
+      transition: transform .38s var(--ease);
+      box-shadow: 0 -20px 60px rgba(0,0,0,.18);
+    }
+    .dp.open .dp-sheet { transform: none; }
+    .dp-grab { width: 40px; height: 4px; border-radius: 999px; background: var(--g2); margin: 0 auto 16px; }
+
+    .dp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .dp-sel { font-size: 22px; font-weight: 800; letter-spacing: -.03em; margin-top: 4px; line-height: 1.2; }
+    .dp-sel.empty { color: var(--ph); }
+    .dp-x, .dp-arrows button {
+      flex: none; width: 44px; height: 44px; border-radius: 999px;
+      background: var(--g3); display: grid; place-items: center;
+      transition: background .2s var(--ease), transform .15s var(--ease), opacity .2s;
+    }
+    .dp-x:hover, .dp-arrows button:hover { background: var(--g2); }
+    .dp-x:active, .dp-arrows button:active { transform: scale(.94); }
+    .dp-x svg, .dp-arrows svg { width: 18px; height: 18px; }
+    .dp-arrows button:disabled { opacity: .3; cursor: default; }
+
+    .dp-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .dp-period {
+      display: inline-flex; align-items: center; gap: 6px;
+      min-height: 44px; padding: 0 14px 0 0;
+      font-size: 16px; font-weight: 700; letter-spacing: -.01em;
+    }
+    .dp-period svg { width: 16px; height: 16px; transition: transform .25s var(--ease); }
+    .dp-period[aria-expanded="true"] svg { transform: rotate(180deg); }
+    .dp-arrows { display: flex; gap: 8px; }
+    .dp-arrows[hidden] { display: none; }
+
+    .dp-body { height: 318px; position: relative; }
+    .dp-week, .dp-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .dp-week span { text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); padding-bottom: 8px; }
+    .dp-days button, .dp-list button {
+      height: 44px; border-radius: 14px;
+      font-size: 15px; font-weight: 500;
+      transition: background .2s var(--ease), color .2s var(--ease), transform .15s var(--ease);
+    }
+    .dp-days button:hover:not(:disabled), .dp-list button:hover:not(:disabled) { background: var(--g1); }
+    .dp-days button:active:not(:disabled), .dp-list button:active:not(:disabled) { transform: scale(.94); }
+    .dp-days .today { box-shadow: inset 0 0 0 1.5px var(--g2); font-weight: 700; }
+    .dp-days .sel, .dp-list .sel,
+    .dp-days .sel:hover, .dp-list .sel:hover { background: var(--black); color: var(--white); font-weight: 700; box-shadow: none; }
+    .dp-days button:disabled, .dp-list button:disabled { color: #C9C9C5; cursor: default; }
+    .dp-days button:focus-visible, .dp-list button:focus-visible, .dp-period:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
+
+    .dp-list { display: grid; gap: 8px; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 2px; }
+    .dp-list.months { grid-template-columns: repeat(3, 1fr); }
+    .dp-list.months button { height: 56px; border: 1px solid var(--g2); border-radius: 16px; text-transform: capitalize; }
+    .dp-list.years { grid-template-columns: repeat(4, 1fr); }
+    .dp-list.years button { border: 1px solid var(--g2); }
+    .dp-list .sel { border-color: var(--black) !important; }
+
+    /* ---------- AJUSTES ---------- */
+    @media (max-width: 350px) {
+      :root { --pad: 18px; }
+      .title { font-size: 30px; }
+      .days { gap: 5px; }
+    }
+    @media (max-height: 640px) {
+      .intro h1 { font-size: 38px; }
+      .chips { margin: 16px 0 20px; }
     }
 
-    @keyframes slideDown {
-      from {
-        opacity: 0;
-        transform: translateY(-20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Responsive Design */
-    @media (max-width: 768px) {
-      body {
-        padding: 10px;
-      }
-
-      .container {
-        border-radius: 16px;
-      }
-
-      .header {
-        padding: 35px 20px;
-      }
-
-      .header h1 {
-        font-size: 1.6rem;
-      }
-
-      .logo {
-        max-width: 220px;
-      }
-
-      .form-wrapper {
-        padding: 30px 20px;
-      }
-
-      .form-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-
-      .section-title {
-        font-size: 1.3rem;
-      }
-
-      .options-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .submit-btn {
-        width: 100%;
-        justify-content: center;
-      }
-
-      footer {
-        padding: 30px 20px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .header h1 {
-        font-size: 1.4rem;
-      }
-
-      .logo {
-        max-width: 180px;
-      }
-
-      .submit-btn {
-        padding: 14px 40px;
-        font-size: 1rem;
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
       }
     }
   </style>
 </head>
 
 <body>
-  <div class="container">
-    <!-- Header -->
-    <div class="header">
-      <div class="logo-container">
-        <img src="./img/logo-nova.png" alt="Pedro Eduardo Personal Trainer" class="logo">
+  <!-- Ícones reaproveitados -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 7h16M4 12h12M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <div class="app" id="app">
+
+    <!-- ================= 1. ABERTURA ================= -->
+    <section class="screen dark intro" id="intro">
+      <img class="wm on-dark" src="./img/Icon-new.png" alt="" aria-hidden="true">
+      <div class="intro-top rise" style="--i:0">
+        <img class="logo on-dark" src="./img/Icon-new.png" alt="Pedro Eduardo">
+        <span class="cref">CREF12/PE 023186-G/PE</span>
       </div>
-      <h1>Ficha de Anamnese</h1>
-      <p>Pedro Eduardo - CREF12/PE: 023186-G/PE </p>
-    </div>
 
-    <!-- Form -->
-    <div class="form-wrapper">
-      <div id="successMessage" class="success-message">
-        <i class="fas fa-check-circle"></i>  Ficha enviada! Receberemos no email em breve.
+      <div class="intro-body">
+        <p class="eyebrow rise" style="--i:1">PEDRO EDUARDO · PERSONAL TRAINER</p>
+        <h1 class="rise" style="--i:2">Ficha de Anamnese</h1>
+        <p class="lead rise" style="--i:3">Responda algumas perguntas rápidas pra eu montar um treino seguro e feito pra você.</p>
+        <div class="chips rise" style="--i:4">
+          <span class="chip"><svg><use href="#i-clock"/></svg>3 minutos</span>
+          <span class="chip"><svg><use href="#i-list"/></svg>7 etapas</span>
+        </div>
+        <button type="button" class="btn btn-white rise" style="--i:5" id="startBtn">
+          Começar <svg class="arrow"><use href="#i-arrow"/></svg>
+        </button>
+        <div class="credit rise" style="--i:6">
+          Desenvolvido por <img class="on-dark" src="./img/Jules.png" alt="Jules">
+        </div>
       </div>
+    </section>
 
-      <form id="anamneseForm" action="https://formspree.io/f/mvgrqebw" method="POST">
-        
-        <!-- Dados Pessoais -->
-        <div class="section-title">
-          <i class="fas fa-user"></i>
-          Dados Pessoais
+    <!-- ================= ETAPAS ================= -->
+    <section class="screen flow" id="flow" hidden>
+      <img class="wm" src="./img/Icon-new.png" alt="" aria-hidden="true">
+
+      <header class="topbar">
+        <div class="topbar-row">
+          <button type="button" class="back" id="backBtn" aria-label="Voltar"><svg><use href="#i-back"/></svg></button>
+          <img class="logo" src="./img/Icon-new.png" alt="Pedro Eduardo">
+          <span class="count" id="count" aria-live="polite">1/7</span>
         </div>
+        <div class="bar" role="progressbar" aria-valuemin="1" aria-valuemax="7" id="bar"><span id="barFill"></span></div>
+      </header>
 
-        <div class="form-grid">
-          <div class="form-group full-width">
-            <label><i class="fas fa-id-card"></i> Nome completo *</label>
-            <input type="text" name="nome" required placeholder="Digite seu nome completo">
+      <form class="stage" id="form" action="https://formspree.io/f/mvgrqebw" method="POST" novalidate>
+
+        <!-- 01 -->
+        <div class="step" data-step="1">
+          <div class="step-head">
+            <p class="eyebrow rise" style="--i:0">ETAPA 01 · DADOS PESSOAIS</p>
+            <h2 class="title rise" style="--i:1">Vamos começar<br>por você</h2>
           </div>
 
-          <div class="form-group">
-            <label><i class="fas fa-calendar"></i> Data de nascimento *</label>
-            <input type="date" name="nascimento" required>
-          </div>
-
-          <div class="form-group">
-            <label><i class="fas fa-hashtag"></i> Idade *</label>
-            <input type="number" name="idade" required placeholder="Ex: 25" min="1" max="120">
-          </div>
-
-          <div class="form-group">
-            <label><i class="fas fa-envelope"></i> Email *</label>
-            <input type="email" name="_replyto" required placeholder="seu@email.com">
-          </div>
-
-          <div class="form-group">
-            <label><i class="fas fa-weight"></i> Peso atual (kg)</label>
-            <input type="number" name="peso" step="0.1" placeholder="Ex: 75.5" min="1">
-          </div>
-        </div>
-
-        <!-- Objetivos -->
-        <div class="section-title">
-          <i class="fas fa-bullseye"></i>
-          Objetivos
-        </div>
-
-        <div class="form-group full-width">
-          <label>Selecione seus objetivos principais:</label>
-          <div class="options-grid">
-            <div class="option-item">
-              <input type="checkbox" name="objetivo[]" value="Hipertrofia" id="obj1">
-              <label for="obj1">Hipertrofia</label>
+          <div class="rise" style="--i:2">
+            <div class="field" data-check="nome">
+              <label class="label" for="nome">Nome completo *</label>
+              <input class="control" type="text" id="nome" name="nome" autocomplete="name" autocapitalize="words" placeholder="Digite seu nome completo">
+              <p class="err">Informe seu nome completo.</p>
             </div>
-            <div class="option-item">
-              <input type="checkbox" name="objetivo[]" value="Emagrecimento" id="obj2">
-              <label for="obj2">Emagrecimento</label>
+
+            <div class="row">
+              <div class="field" data-check="nascimento">
+                <label class="label" for="nascimentoBtn">Nascimento *</label>
+                <div class="date empty">
+                  <input type="hidden" id="nascimento" name="nascimento">
+                  <button type="button" class="control" id="nascimentoBtn" data-for="nascimento" data-mode="birth" data-title="Data de nascimento" aria-haspopup="dialog">dd/mm/aaaa</button>
+                  <svg><use href="#i-cal"/></svg>
+                </div>
+                <p class="err">Informe uma data válida.</p>
+              </div>
+              <div class="field">
+                <label class="label" for="idade">Idade</label>
+                <input class="control" type="text" id="idade" name="idade" readonly tabindex="-1" placeholder="Automática">
+              </div>
             </div>
-            <div class="option-item">
-              <input type="checkbox" name="objetivo[]" value="Condicionamento" id="obj3">
-              <label for="obj3">Condicionamento</label>
+
+            <div class="field" data-check="email">
+              <label class="label" for="email">E-mail *</label>
+              <input class="control" type="email" id="email" name="_replyto" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="seu@email.com">
+              <p class="err">Informe um e-mail válido, ex: nome@gmail.com</p>
             </div>
-            <div class="option-item">
-              <input type="checkbox" name="objetivo[]" value="Fortalecimento" id="obj4">
-              <label for="obj4">Fortalecimento</label>
-            </div>
-            <div class="option-item">
-              <input type="checkbox" name="objetivo[]" value="Reabilitação" id="obj5">
-              <label for="obj5">Reabilitação</label>
+
+            <div class="field">
+              <label class="label" for="peso">Peso atual</label>
+              <div class="suffix">
+                <input class="control" type="text" id="peso" name="peso" inputmode="decimal" autocomplete="off" placeholder="Ex: 75,5">
+                <span>kg</span>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="form-group full-width">
-          <label><i class="fas fa-plus"></i> Outros objetivos</label>
-          <input type="text" name="objetivo_outros" placeholder="Descreva outros objetivos específicos">
-        </div>
-
-        <!-- Histórico de Atividades -->
-        <div class="section-title">
-          <i class="fas fa-dumbbell"></i>
-          Histórico de Atividades Físicas
-        </div>
-
-        <div class="form-group full-width">
-          <label>Já praticou atividade física anteriormente?</label>
-          <div class="options-grid">
-            <div class="option-item">
-              <input type="radio" name="atividade" value="Sim" id="ativ1">
-              <label for="ativ1">Sim</label>
-            </div>
-            <div class="option-item">
-              <input type="radio" name="atividade" value="Não" id="ativ2">
-              <label for="ativ2">Não</label>
-            </div>
-          </div>
-        </div>
-
-        <div class="form-grid">
-          <div class="form-group">
-            <label><i class="fas fa-running"></i> Quais atividades?</label>
-            <input type="text" name="atividade_quais" placeholder="Ex: Musculação, corrida, natação">
+        <!-- 02 -->
+        <div class="step" data-step="2" hidden>
+          <div class="step-head">
+            <p class="eyebrow rise" style="--i:0">ETAPA 02 · OBJETIVOS</p>
+            <h2 class="title rise" style="--i:1">Qual é o seu<br>objetivo?</h2>
+            <p class="sub rise" style="--i:1">Pode escolher mais de um</p>
           </div>
 
-          <div class="form-group">
-            <label><i class="fas fa-clock"></i> Por quanto tempo?</label>
-            <input type="text" name="atividade_tempo" placeholder="Ex: 6 meses, 2 anos">
-          </div>
-        </div>
-
-        <!-- Planejamento de Treino -->
-        <div class="section-title">
-          <i class="fas fa-calendar-check"></i>
-          Planejamento de Treino
-        </div>
-
-        <div class="form-grid">
-          <div class="form-group">
-            <label><i class="fas fa-hourglass-half"></i> Prazo para alcançar objetivos</label>
-            <input type="text" name="tempo_treino" placeholder="Ex: 3 meses, 6 meses, 1 ano">
-          </div>
-
-          <div class="form-group">
-            <label><i class="fas fa-calendar-week"></i> Frequência semanal de treinos</label>
-            <select name="frequencia">
-              <option value="">Selecione</option>
-              <option value="3">3x por semana</option>
-              <option value="4">4x por semana</option>
-              <option value="5">5x por semana</option>
-              <option value="6">6x por semana</option>
-              <option value="7">7x por semana</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label><i class="fas fa-clock"></i> Tempo estimativo por treino</label>
-            <input type="text" name="tempo_estimativo_treino" placeholder="Ex: 30', 1hora">
-          </div>
-        </div>
-
-        <!-- Saúde e Condições Médicas -->
-        <div class="section-title">
-          <i class="fas fa-heartbeat"></i>
-          Saúde e Condições Médicas
-        </div>
-
-        <div class="form-group full-width">
-          <label><i class="fas fa-pills"></i> Toma algum medicamento contínuo?</label>
-          <input type="text" name="remedio" placeholder="Se sim, qual(is)?">
-        </div>
-
-        <div class="form-group full-width">
-          <label>Possui alguma condição de saúde?</label>
-          <div class="options-grid">
-            <div class="option-item">
-              <input type="checkbox" name="doenca[]" value="Hipertensão" id="doenca1">
-              <label for="doenca1">Hipertensão</label>
+          <div class="rise" style="--i:2">
+            <div class="cards" role="group" aria-label="Objetivos">
+              <label class="opt card"><input type="checkbox" name="objetivo[]" value="Hipertrofia"><span class="ui">Hipertrofia<span class="box"><svg><use href="#i-check"/></svg></span></span></label>
+              <label class="opt card"><input type="checkbox" name="objetivo[]" value="Emagrecimento"><span class="ui">Emagrecimento<span class="box"><svg><use href="#i-check"/></svg></span></span></label>
+              <label class="opt card"><input type="checkbox" name="objetivo[]" value="Condicionamento"><span class="ui">Condicionamento<span class="box"><svg><use href="#i-check"/></svg></span></span></label>
+              <label class="opt card"><input type="checkbox" name="objetivo[]" value="Fortalecimento"><span class="ui">Fortalecimento<span class="box"><svg><use href="#i-check"/></svg></span></span></label>
+              <label class="opt card"><input type="checkbox" name="objetivo[]" value="Reabilitação"><span class="ui">Reabilitação<span class="box"><svg><use href="#i-check"/></svg></span></span></label>
             </div>
-            <div class="option-item">
-              <input type="checkbox" name="doenca[]" value="Diabetes" id="doenca2">
-              <label for="doenca2">Diabetes</label>
-            </div>
-            <div class="option-item">
-              <input type="checkbox" name="doenca[]" value="Cardíaco" id="doenca3">
-              <label for="doenca3">Problemas cardíacos</label>
-            </div>
-            <div class="option-item">
-              <input type="checkbox" name="doenca[]" value="Respiratório" id="doenca4">
-              <label for="doenca4">Problemas respiratórios</label>
-            </div>
-            <div class="option-item">
-              <input type="checkbox" name="doenca[]" value="Hérnia" id="doenca5">
-              <label for="doenca5">Hérnia</label>
-            </div>
-            <div class="option-item">
-              <input type="checkbox" name="doenca[]" value="Articular" id="doenca6">
-              <label for="doenca6">Problemas articulares</label>
+
+            <div class="field">
+              <label class="label" for="objetivo_outros">Outros objetivos</label>
+              <input class="control" type="text" id="objetivo_outros" name="objetivo_outros" placeholder="Descreva, se tiver">
             </div>
           </div>
         </div>
 
-        <div class="form-grid">
-          <div class="form-group">
-            <label><i class="fas fa-map-marker-alt"></i> Local da hérnia (se aplicável)</label>
-            <input type="text" name="hernia_local" placeholder="Ex: Lombar, cervical">
+        <!-- 03 -->
+        <div class="step" data-step="3" hidden>
+          <div class="step-head">
+            <p class="eyebrow rise" style="--i:0">ETAPA 03 · HISTÓRICO</p>
+            <h2 class="title rise" style="--i:1">Já praticou<br>atividade física?</h2>
           </div>
 
-          <div class="form-group">
-            <label><i class="fas fa-map-marker-alt"></i> Local dos problemas articulares (se aplicável)</label>
-            <input type="text" name="articular_local" placeholder="Ex: Joelho, ombro">
+          <div class="rise" style="--i:2">
+            <div class="duo" role="radiogroup" aria-label="Já praticou atividade física?">
+              <label class="opt"><input type="radio" name="atividade" value="Sim"><span class="ui">Sim<span class="box round"><svg><use href="#i-check"/></svg></span></span></label>
+              <label class="opt"><input type="radio" name="atividade" value="Não"><span class="ui">Não<span class="box round"><svg><use href="#i-check"/></svg></span></span></label>
+            </div>
+
+            <div class="reveal" data-when="atividade=Sim">
+              <div><div class="reveal-in">
+                <div class="field">
+                  <label class="label" for="atividade_quais">Quais atividades?</label>
+                  <input class="control" type="text" id="atividade_quais" name="atividade_quais" placeholder="Ex: musculação, corrida, natação">
+                </div>
+                <div class="field">
+                  <span class="label">Por quanto tempo?</span>
+                  <div class="pills" role="radiogroup" aria-label="Por quanto tempo?">
+                    <label class="opt pill"><input type="radio" name="atividade_tempo" value="Menos de 6 meses"><span class="ui">Menos de 6 meses</span></label>
+                    <label class="opt pill"><input type="radio" name="atividade_tempo" value="6 meses a 1 ano"><span class="ui">6 meses a 1 ano</span></label>
+                    <label class="opt pill"><input type="radio" name="atividade_tempo" value="1 a 3 anos"><span class="ui">1 a 3 anos</span></label>
+                    <label class="opt pill"><input type="radio" name="atividade_tempo" value="Mais de 3 anos"><span class="ui">Mais de 3 anos</span></label>
+                  </div>
+                </div>
+              </div></div>
+            </div>
           </div>
         </div>
 
-        <div class="form-group full-width">
-          <label><i class="fas fa-comment-medical"></i> Observações adicionais</label>
-          <textarea name="observacoes" placeholder="Alguma informação adicional que considere importante para seu treino?"></textarea>
+        <!-- 04 -->
+        <div class="step" data-step="4" hidden>
+          <div class="step-head">
+            <p class="eyebrow rise" style="--i:0">ETAPA 04 · PLANEJAMENTO</p>
+            <h2 class="title rise" style="--i:1">Como vai ser<br>sua rotina?</h2>
+          </div>
+
+          <div class="rise" style="--i:2">
+            <div class="field">
+              <span class="label">Prazo pra alcançar seus objetivos</span>
+              <div class="pills" role="radiogroup" aria-label="Prazo">
+                <label class="opt pill"><input type="radio" name="tempo_treino" value="3 meses"><span class="ui">3 meses</span></label>
+                <label class="opt pill"><input type="radio" name="tempo_treino" value="6 meses"><span class="ui">6 meses</span></label>
+                <label class="opt pill"><input type="radio" name="tempo_treino" value="1 ano"><span class="ui">1 ano</span></label>
+                <label class="opt pill"><input type="radio" name="tempo_treino" value="Outro"><span class="ui">Outro</span></label>
+              </div>
+              <div class="reveal gap" data-when="tempo_treino=Outro">
+                <div><div class="reveal-in">
+                  <input class="control" type="text" name="tempo_treino_outro" aria-label="Qual prazo?" placeholder="Qual prazo? Ex: 2 anos">
+                </div></div>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label">Treinos por semana</span>
+              <div class="days" role="radiogroup" aria-label="Treinos por semana">
+                <label class="opt day"><input type="radio" name="frequencia" value="1"><span class="ui">1</span></label>
+                <label class="opt day"><input type="radio" name="frequencia" value="2"><span class="ui">2</span></label>
+                <label class="opt day"><input type="radio" name="frequencia" value="3"><span class="ui">3</span></label>
+                <label class="opt day"><input type="radio" name="frequencia" value="4"><span class="ui">4</span></label>
+                <label class="opt day"><input type="radio" name="frequencia" value="5"><span class="ui">5</span></label>
+                <label class="opt day"><input type="radio" name="frequencia" value="6"><span class="ui">6</span></label>
+                <label class="opt day"><input type="radio" name="frequencia" value="7"><span class="ui">7</span></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label">Tempo por treino</span>
+              <div class="pills" role="radiogroup" aria-label="Tempo por treino">
+                <label class="opt pill"><input type="radio" name="tempo_estimativo_treino" value="30 min"><span class="ui">30 min</span></label>
+                <label class="opt pill"><input type="radio" name="tempo_estimativo_treino" value="45 min"><span class="ui">45 min</span></label>
+                <label class="opt pill"><input type="radio" name="tempo_estimativo_treino" value="1 hora"><span class="ui">1 hora</span></label>
+                <label class="opt pill"><input type="radio" name="tempo_estimativo_treino" value="1h30 ou mais"><span class="ui">1h30 ou mais</span></label>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <!-- Submit Button -->
-        <div class="submit-container">
-          <button type="submit" class="submit-btn">
-            <i class="fas fa-paper-plane"></i>
-            Enviar Ficha de Anamnese
-          </button>
+        <!-- 05 -->
+        <div class="step" data-step="5" hidden>
+          <div class="step-head">
+            <p class="eyebrow rise" style="--i:0">ETAPA 05 · HÁBITOS</p>
+            <h2 class="title rise" style="--i:1">Seus hábitos</h2>
+            <p class="sub rise" style="--i:1">Só o seu professor vê essas respostas.</p>
+          </div>
+
+          <div class="rise" style="--i:2">
+            <div class="habit">
+              <span class="label">Faz uso de algum tipo de medicamento?</span>
+              <div class="yn" role="radiogroup" aria-label="Faz uso de medicamento?">
+                <label class="opt"><input type="radio" name="medicamento" value="Não"><span class="ui">Não</span></label>
+                <label class="opt"><input type="radio" name="medicamento" value="Sim"><span class="ui">Sim</span></label>
+              </div>
+              <div class="reveal" data-when="medicamento=Sim">
+                <div><div class="reveal-in">
+                  <input class="control" type="text" name="remedio" aria-label="Quais medicamentos?" placeholder="Quais? Ex: nome e dose">
+                </div></div>
+              </div>
+            </div>
+
+            <div class="habit">
+              <span class="label">Bebe?</span>
+              <div class="yn" role="radiogroup" aria-label="Bebe?">
+                <label class="opt"><input type="radio" name="bebe" value="Não"><span class="ui">Não</span></label>
+                <label class="opt"><input type="radio" name="bebe" value="Sim"><span class="ui">Sim</span></label>
+              </div>
+              <div class="reveal" data-when="bebe=Sim">
+                <div><div class="reveal-in">
+                  <input class="control" type="text" name="bebe_detalhe" aria-label="O quê e com que frequência?" placeholder="O quê e com que frequência?">
+                </div></div>
+              </div>
+            </div>
+
+            <div class="habit">
+              <span class="label">Fuma?</span>
+              <div class="yn" role="radiogroup" aria-label="Fuma?">
+                <label class="opt"><input type="radio" name="fuma" value="Não"><span class="ui">Não</span></label>
+                <label class="opt"><input type="radio" name="fuma" value="Sim"><span class="ui">Sim</span></label>
+              </div>
+              <div class="reveal" data-when="fuma=Sim">
+                <div><div class="reveal-in">
+                  <input class="control" type="text" name="fuma_quantidade" aria-label="Quanto por dia?" placeholder="Quanto por dia?">
+                </div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 06 -->
+        <div class="step" data-step="6" hidden>
+          <div class="step-head">
+            <p class="eyebrow rise" style="--i:0">ETAPA 06 · PATOLOGIAS</p>
+            <h2 class="title rise" style="--i:1">Tem alguma<br>patologia?</h2>
+            <p class="sub rise" style="--i:1">Marque tudo o que se aplica</p>
+          </div>
+
+          <div class="rise" style="--i:2">
+            <div class="pills" role="group" aria-label="Patologias">
+              <label class="opt pill"><input type="checkbox" name="doenca[]" value="Hipertensão"><span class="ui"><span class="tick"><svg><use href="#i-check"/></svg></span>Hipertensão</span></label>
+              <label class="opt pill"><input type="checkbox" name="doenca[]" value="Diabetes"><span class="ui"><span class="tick"><svg><use href="#i-check"/></svg></span>Diabetes</span></label>
+              <label class="opt pill"><input type="checkbox" name="doenca[]" value="Cardíaco"><span class="ui"><span class="tick"><svg><use href="#i-check"/></svg></span>Cardíacos</span></label>
+              <label class="opt pill"><input type="checkbox" name="doenca[]" value="Respiratório"><span class="ui"><span class="tick"><svg><use href="#i-check"/></svg></span>Respiratórios</span></label>
+              <label class="opt pill"><input type="checkbox" name="doenca[]" value="Hérnia"><span class="ui"><span class="tick"><svg><use href="#i-check"/></svg></span>Hérnia</span></label>
+              <label class="opt pill"><input type="checkbox" name="doenca[]" value="Articular"><span class="ui"><span class="tick"><svg><use href="#i-check"/></svg></span>Articulares</span></label>
+              <label class="opt pill"><input type="checkbox" name="doenca[]" value="Nenhuma" data-none><span class="ui"><span class="tick"><svg><use href="#i-check"/></svg></span>Nenhuma</span></label>
+            </div>
+
+            <div class="reveal gap" data-when="doenca[]=Hérnia">
+              <div><div class="dark-block">
+                <span class="label">Onde é a hérnia?</span>
+                <div class="pills">
+                  <label class="opt pill"><input type="checkbox" name="hernia_local" value="Lombar"><span class="ui">Lombar</span></label>
+                  <label class="opt pill"><input type="checkbox" name="hernia_local" value="Cervical"><span class="ui">Cervical</span></label>
+                  <label class="opt pill"><input type="checkbox" name="hernia_local" value="Torácica"><span class="ui">Torácica</span></label>
+                  <label class="opt pill"><input type="checkbox" name="hernia_local" value="Outra"><span class="ui">Outra</span></label>
+                </div>
+              </div></div>
+            </div>
+
+            <div class="reveal gap" data-when="doenca[]=Articular">
+              <div><div class="dark-block">
+                <span class="label">Onde são os problemas articulares?</span>
+                <div class="pills">
+                  <label class="opt pill"><input type="checkbox" name="articular_local" value="Joelho"><span class="ui">Joelho</span></label>
+                  <label class="opt pill"><input type="checkbox" name="articular_local" value="Ombro"><span class="ui">Ombro</span></label>
+                  <label class="opt pill"><input type="checkbox" name="articular_local" value="Quadril"><span class="ui">Quadril</span></label>
+                  <label class="opt pill"><input type="checkbox" name="articular_local" value="Tornozelo"><span class="ui">Tornozelo</span></label>
+                  <label class="opt pill"><input type="checkbox" name="articular_local" value="Outro"><span class="ui">Outro</span></label>
+                </div>
+              </div></div>
+            </div>
+
+            <div class="field" style="margin-top:22px">
+              <label class="label" for="doenca_outras">Outras patologias</label>
+              <input class="control" type="text" id="doenca_outras" name="doenca_outras" placeholder="Descreva, se tiver alguma">
+            </div>
+          </div>
+        </div>
+
+        <!-- 07 -->
+        <div class="step" data-step="7" hidden>
+          <div class="step-head">
+            <p class="eyebrow rise" style="--i:0">ETAPA 07 · PAGAMENTO</p>
+            <h2 class="title rise" style="--i:1">Pra finalizar</h2>
+          </div>
+
+          <div class="rise" style="--i:2">
+            <div class="dark-block" style="margin-bottom:22px">
+              <div class="field" data-check="vencimento">
+                <label class="label" for="vencimentoBtn">Data de vencimento do pagamento *</label>
+                <div class="date empty">
+                  <input type="hidden" id="vencimento" name="vencimento_pagamento">
+                  <button type="button" class="control" id="vencimentoBtn" data-for="vencimento" data-mode="due" data-title="Vencimento do pagamento" aria-haspopup="dialog">dd/mm/aaaa</button>
+                  <svg><use href="#i-cal"/></svg>
+                </div>
+                <p class="err">Informe a data de vencimento.</p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="observacoes">Observações adicionais</label>
+              <textarea class="control" id="observacoes" name="observacoes" placeholder="Algo mais que seja importante para o seu treino?"></textarea>
+            </div>
+          </div>
         </div>
       </form>
-    </div>
 
-    <!-- Footer -->
-    <footer>
-      <div class="social-icons">
-        <a href="https://instagram.com/_pedroeduard0" target="_blank" class="social-link" title="Instagram">
-          <i class="fab fa-instagram"></i>
-        </a>
-        <a href="https://wa.me/5581986975496" target="_blank" class="social-link" title="WhatsApp">
-          <i class="fab fa-whatsapp"></i>
-        </a>
+      <div class="cta">
+        <p class="send-err" id="sendErr" role="alert" hidden>Não foi possível enviar agora. Confira sua internet e tente de novo.</p>
+        <button type="button" class="btn btn-black" id="nextBtn">
+          <span id="nextLabel">Continuar</span> <svg class="arrow"><use href="#i-arrow"/></svg>
+        </button>
+        <p class="note" id="privacy" hidden>Seus dados ficam só entre você e o seu professor.</p>
       </div>
-      <p class="footer-text">
-        <strong>@_pedroeduard0</strong> | Contato: <strong>(81) 98697-5496</strong>
-      </p>
-      <p class="footer-text" style="margin-top: 10px; font-size: 0.85rem;">
-        © 2025 Site desenvolvido por Naiane Barbosa - Desenvolvedora Web
-        <br>
-        <img src="./img/Nai - Dev - Logo2.png" alt="Naiane Barbosa - Desenvolvedora Web" style="height: 70px; width: auto;" />
-      </p>
-    </footer>
+    </section>
+
+    <!-- ================= 9. FICHA ENVIADA ================= -->
+    <section class="screen dark done" id="done" hidden>
+      <div class="rings" aria-hidden="true"><i></i><i></i></div>
+      <img class="logo on-dark rise" style="--i:0" src="./img/Icon-new.png" alt="Pedro Eduardo">
+
+      <div class="check" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+
+      <p class="eyebrow rise" style="--i:3">FICHA ENVIADA</p>
+      <h2 class="rise" style="--i:4" tabindex="-1" id="doneTitle">Tudo certo,<br>agora é com o Pedro!</h2>
+      <p class="lead rise" style="--i:5">Sua ficha chegou pro seu professor. Ele vai analisar suas respostas e montar um treino sob medida pra você.</p>
+
+      <ol class="timeline">
+        <li class="ok"><span class="dot"><svg><use href="#i-check"/></svg></span>Ficha recebida</li>
+        <li><span class="dot">2</span>Análise do professor</li>
+        <li><span class="dot">3</span>Seu treino no app</li>
+      </ol>
+
+      <div class="done-actions rise" style="--i:8">
+        <a class="btn btn-white" href="https://wa.me/5581998122972" target="_blank" rel="noopener">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Falar com o Pedro
+        </a>
+        <button type="button" class="btn btn-line" id="restartBtn">Voltar ao início</button>
+      </div>
+
+      <div class="credit rise" style="--i:9">
+        Desenvolvido por <img class="on-dark" src="./img/Jules.png" alt="Jules">
+      </div>
+    </section>
+
+    <!-- ================= SELETOR DE DATA ================= -->
+    <div class="dp" id="dp" inert>
+      <div class="dp-scrim" data-close></div>
+      <div class="dp-sheet" role="dialog" aria-modal="true" aria-labelledby="dpTitle">
+        <div class="dp-grab" aria-hidden="true"></div>
+        <div class="dp-head">
+          <div>
+            <p class="eyebrow" id="dpTitle">DATA</p>
+            <p class="dp-sel" id="dpSel">Escolha uma data</p>
+          </div>
+          <button type="button" class="dp-x" data-close aria-label="Fechar"><svg><use href="#i-x"/></svg></button>
+        </div>
+        <div class="dp-nav">
+          <button type="button" class="dp-period" id="dpPeriod"><span id="dpPeriodText"></span><svg><use href="#i-down"/></svg></button>
+          <div class="dp-arrows" id="dpArrows">
+            <button type="button" id="dpPrev" aria-label="Anterior"><svg><use href="#i-back"/></svg></button>
+            <button type="button" id="dpNext" aria-label="Próximo"><svg style="transform:scaleX(-1)"><use href="#i-back"/></svg></button>
+          </div>
+        </div>
+        <div class="dp-body" id="dpBody"></div>
+      </div>
+    </div>
   </div>
 
   <script>
-    // Formspree + UX improvements
-    const form = document.getElementById('anamneseForm');
-    const successMessage = document.getElementById('successMessage');
-    const submitBtn = form.querySelector('button[type="submit"]');
+  (() => {
+    const TOTAL = 7;
+    const STORE = 'anamnese-pedro-v2';
+    const EASE = 'cubic-bezier(.2,.8,.2,1)';
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
-    form.addEventListener('submit', function(e) {
-      // Formspree handles submission
-      // Add loading state
-      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
-      submitBtn.disabled = true;
-      
-      // Show success after delay (Formspree redirect handled automatically)
-      setTimeout(() => {
-        successMessage.style.display = 'block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }, 1500);
+    const $ = s => document.querySelector(s);
+    const intro = $('#intro'), flow = $('#flow'), done = $('#done');
+    const form = $('#form');
+    const steps = [...form.querySelectorAll('.step')];
+    const nextBtn = $('#nextBtn'), nextLabel = $('#nextLabel');
+    const sendErr = $('#sendErr'), privacy = $('#privacy');
+
+    let current = 1;   // etapa atual (1..7)
+    let busy = false;
+
+    /* ---------- Animações ---------- */
+    function play(el) {
+      el.classList.remove('play');
+      void el.offsetWidth;
+      el.classList.add('play');
+    }
+
+    function slide(outEl, inEl, dir) {
+      inEl.hidden = false;
+      inEl.inert = false;
+      outEl.inert = true;
+      if (reduce.matches) { outEl.hidden = true; return Promise.resolve(); }
+      const d = dir > 0 ? 1 : -1;
+      const opts = { duration: 420, easing: EASE };
+      outEl.animate([
+        { transform: 'translateX(0)', opacity: 1 },
+        { transform: `translateX(${-d * 28}%)`, opacity: 0 }
+      ], opts);
+      const a = inEl.animate([
+        { transform: `translateX(${d * 28}%)`, opacity: 0 },
+        { transform: 'translateX(0)', opacity: 1 }
+      ], opts);
+      return a.finished.then(() => { outEl.hidden = true; });
+    }
+
+    function fade(outEl, inEl) {
+      inEl.hidden = false;
+      inEl.inert = false;
+      outEl.inert = true;
+      if (reduce.matches) { outEl.hidden = true; return Promise.resolve(); }
+      const a = outEl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, easing: EASE });
+      inEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: EASE });
+      return a.finished.then(() => { outEl.hidden = true; });
+    }
+
+    async function run(fn) {
+      if (busy) return;
+      busy = true;
+      try { await fn(); } finally { busy = false; }
+    }
+
+    /* ---------- Topo / barra / botão ---------- */
+    function updateChrome() {
+      $('#count').textContent = `${current}/${TOTAL}`;
+      $('#barFill').style.width = (current / TOTAL * 100) + '%';
+      $('#bar').setAttribute('aria-valuenow', current);
+      const last = current === TOTAL;
+      nextLabel.textContent = last ? 'Enviar ficha' : 'Continuar';
+      privacy.hidden = !last;
+      sendErr.hidden = true;
+    }
+
+    function showStepInstant(n) {
+      steps.forEach(s => { const on = +s.dataset.step === n; s.hidden = !on; s.inert = !on; });
+      current = n;
+      updateChrome();
+    }
+
+    /* ---------- Navegação ---------- */
+    function start() {
+      run(async () => {
+        const saved = load();
+        showStepInstant(saved && saved.step ? Math.min(Math.max(saved.step, 1), TOTAL) : 1);
+        const step = steps[current - 1];
+        step.scrollTop = 0;
+        play(step);
+        await slide(intro, flow, 1);
+      });
+    }
+
+    function goTo(n) {
+      run(async () => {
+        const dir = n > current ? 1 : -1;
+        const from = steps[current - 1], to = steps[n - 1];
+        current = n;
+        updateChrome();
+        to.scrollTop = 0;
+        play(to);
+        await slide(from, to, dir);
+        save();
+      });
+    }
+
+    function back() {
+      if (current > 1) return goTo(current - 1);
+      run(async () => { play(intro); await slide(flow, intro, -1); });
+    }
+
+    /* ---------- Validação ---------- */
+    const EMAIL = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+
+    const checks = {
+      nome: () => $('#nome').value.trim().length >= 3,
+      nascimento: () => { const a = ageFrom($('#nascimento').value); return a !== null && a >= 1 && a <= 120; },
+      email: () => EMAIL.test($('#email').value.trim()),
+      vencimento: () => !!$('#vencimento').value
+    };
+
+    function validate(n) {
+      const fields = [...steps[n - 1].querySelectorAll('[data-check]')];
+      let first = null;
+      fields.forEach(f => {
+        const ok = checks[f.dataset.check]();
+        f.classList.toggle('invalid', !ok);
+        if (!ok && !first) first = f;
+      });
+      if (first) {
+        first.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' });
+        first.querySelector('.control').focus({ preventScroll: true });
+        return false;
+      }
+      return true;
+    }
+
+    // Some o erro assim que o campo fica certo
+    form.addEventListener('input', e => {
+      const f = e.target.closest('[data-check]');
+      if (f && f.classList.contains('invalid') && checks[f.dataset.check]()) f.classList.remove('invalid');
     });
+    $('#email').addEventListener('blur', () => {
+      const f = $('#email').closest('.field');
+      if ($('#email').value.trim()) f.classList.toggle('invalid', !checks.email());
+    });
+
+    /* ---------- Idade automática ---------- */
+    function ageFrom(v) {
+      if (!v) return null;
+      const b = new Date(v + 'T00:00:00');
+      if (isNaN(b)) return null;
+      const t = new Date();
+      let a = t.getFullYear() - b.getFullYear();
+      if (t.getMonth() < b.getMonth() || (t.getMonth() === b.getMonth() && t.getDate() < b.getDate())) a--;
+      return a;
+    }
+    function updateAge() {
+      const a = ageFrom($('#nascimento').value);
+      $('#idade').value = a !== null && a >= 1 && a <= 120 ? a + ' anos' : '';
+    }
+
+    /* ---------- Seletor de data próprio ---------- */
+    const MONTHS = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+    const pad2 = n => String(n).padStart(2, '0');
+    const iso = (y, m, d) => `${y}-${pad2(m + 1)}-${pad2(d)}`;
+    const parse = v => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? { y: +m[1], m: +m[2] - 1, d: +m[3] } : null; };
+    const today = new Date();
+    const T = { y: today.getFullYear(), m: today.getMonth(), d: today.getDate() };
+    const cmp = (a, b) => (a.y - b.y) || (a.m - b.m) || (a.d - b.d);
+
+    function syncDates() {
+      form.querySelectorAll('.date').forEach(w => {
+        const v = parse(w.querySelector('input').value);
+        w.classList.toggle('empty', !v);
+        w.querySelector('button').textContent = v ? `${pad2(v.d)}/${pad2(v.m + 1)}/${v.y}` : 'dd/mm/aaaa';
+      });
+    }
+
+    const dp = $('#dp'), dpBody = $('#dpBody'), dpSel = $('#dpSel');
+    const dpPeriod = $('#dpPeriod'), dpArrows = $('#dpArrows');
+    const P = { input: null, trigger: null, mode: 'birth', view: 'days', y: T.y, m: T.m, sel: null };
+
+    // Limites: nascimento até hoje (desde 1920); vencimento de 1 ano atrás até 3 anos à frente
+    function limits() {
+      return P.mode === 'birth'
+        ? { min: { y: 1920, m: 0, d: 1 }, max: T }
+        : { min: { y: T.y - 1, m: 0, d: 1 }, max: { y: T.y + 3, m: 11, d: 31 } };
+    }
+
+    function renderSel() {
+      if (!P.sel) { dpSel.textContent = 'Escolha uma data'; dpSel.classList.add('empty'); return; }
+      dpSel.classList.remove('empty');
+      let txt = `${P.sel.d} de ${MONTHS[P.sel.m]} de ${P.sel.y}`;
+      if (P.mode === 'birth') {
+        const a = ageFrom(iso(P.sel.y, P.sel.m, P.sel.d));
+        if (a !== null && a >= 0) txt += ` · ${a} anos`;
+      }
+      dpSel.textContent = txt;
+    }
+
+    function render(dir) {
+      const L = limits();
+      dpBody.innerHTML = '';
+      dpPeriod.setAttribute('aria-expanded', P.view !== 'days');
+      dpArrows.hidden = P.view === 'years';
+      let focusEl = null;
+
+      if (P.view === 'days') {
+        $('#dpPeriodText').textContent = `${MONTHS[P.m][0].toUpperCase()}${MONTHS[P.m].slice(1)} de ${P.y}`;
+        $('#dpPrev').disabled = cmp({ y: P.y, m: P.m, d: 1 }, { ...L.min, d: 1 }) <= 0;
+        $('#dpNext').disabled = cmp({ y: P.y, m: P.m, d: 1 }, { ...L.max, d: 1 }) >= 0;
+
+        const week = document.createElement('div');
+        week.className = 'dp-week';
+        week.innerHTML = ['D','S','T','Q','Q','S','S'].map(x => `<span>${x}</span>`).join('');
+        const grid = document.createElement('div');
+        grid.className = 'dp-days';
+        grid.setAttribute('role', 'grid');
+        const first = new Date(P.y, P.m, 1).getDay();
+        const total = new Date(P.y, P.m + 1, 0).getDate();
+        for (let i = 0; i < first; i++) grid.appendChild(document.createElement('span'));
+        for (let d = 1; d <= total; d++) {
+          const b = document.createElement('button');
+          const cur = { y: P.y, m: P.m, d };
+          b.type = 'button';
+          b.textContent = d;
+          b.dataset.d = d;
+          b.tabIndex = -1;
+          b.setAttribute('aria-label', `${d} de ${MONTHS[P.m]} de ${P.y}`);
+          if (cmp(cur, L.min) < 0 || cmp(cur, L.max) > 0) b.disabled = true;
+          if (!cmp(cur, T)) b.classList.add('today');
+          if (P.sel && !cmp(cur, P.sel)) { b.classList.add('sel'); b.setAttribute('aria-pressed', 'true'); }
+          grid.appendChild(b);
+        }
+        dpBody.append(week, grid);
+        focusEl = grid.querySelector('.sel') || grid.querySelector('.today:not(:disabled)') || grid.querySelector('button:not(:disabled)');
+        if (focusEl) focusEl.tabIndex = 0;
+      }
+
+      if (P.view === 'months') {
+        $('#dpPeriodText').textContent = String(P.y);
+        $('#dpPrev').disabled = P.y <= L.min.y;
+        $('#dpNext').disabled = P.y >= L.max.y;
+        const list = document.createElement('div');
+        list.className = 'dp-list months';
+        MONTHS.forEach((name, m) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = name.slice(0, 3);
+          b.setAttribute('aria-label', `${name} de ${P.y}`);
+          b.dataset.m = m;
+          if (cmp({ y: P.y, m, d: 31 }, L.min) < 0 || cmp({ y: P.y, m, d: 1 }, L.max) > 0) b.disabled = true;
+          if (P.sel && P.sel.y === P.y && P.sel.m === m) b.classList.add('sel');
+          list.appendChild(b);
+        });
+        dpBody.appendChild(list);
+        focusEl = list.querySelector('.sel') || list.querySelector('button:not(:disabled)');
+      }
+
+      if (P.view === 'years') {
+        $('#dpPeriodText').textContent = 'Escolha o ano';
+        const list = document.createElement('div');
+        list.className = 'dp-list years';
+        for (let y = L.max.y; y >= L.min.y; y--) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = y;
+          b.dataset.y = y;
+          if (y === P.y) b.classList.add('sel');
+          list.appendChild(b);
+        }
+        dpBody.appendChild(list);
+        focusEl = list.querySelector('.sel');
+        if (focusEl) list.scrollTop = focusEl.offsetTop - list.clientHeight / 2 + 22;
+      }
+
+      if (dir && !reduce.matches) {
+        dpBody.animate([
+          { opacity: 0, transform: `translateX(${dir * 14}px)` },
+          { opacity: 1, transform: 'none' }
+        ], { duration: 260, easing: EASE });
+      }
+      return focusEl;
+    }
+
+    function openPicker(trigger) {
+      P.trigger = trigger;
+      P.input = $('#' + trigger.dataset.for);
+      P.mode = trigger.dataset.mode;
+      P.sel = parse(P.input.value);
+      $('#dpTitle').textContent = trigger.dataset.title.toUpperCase();
+      if (P.sel) { P.y = P.sel.y; P.m = P.sel.m; P.view = 'days'; }
+      else if (P.mode === 'birth') { P.y = T.y - 25; P.m = 0; P.view = 'years'; }
+      else { P.y = T.y; P.m = T.m; P.view = 'days'; }
+      renderSel();
+      const f = render();
+      dp.inert = false;
+      dp.classList.add('open');
+      setTimeout(() => f && f.focus({ preventScroll: true }), reduce.matches ? 0 : 120);
+    }
+
+    function closePicker() {
+      dp.classList.remove('open');
+      dp.inert = true;
+      if (P.trigger) P.trigger.focus({ preventScroll: true });
+    }
+
+    function choose(d) {
+      P.sel = { y: P.y, m: P.m, d };
+      P.input.value = iso(P.y, P.m, d);
+      P.input.dispatchEvent(new Event('input', { bubbles: true }));
+      P.input.dispatchEvent(new Event('change', { bubbles: true }));
+      renderSel();
+      render();
+      setTimeout(closePicker, reduce.matches ? 0 : 220);
+    }
+
+    function shiftMonth(n) {
+      const d = new Date(P.y, P.m + n, 1);
+      P.y = d.getFullYear(); P.m = d.getMonth();
+      return render(n > 0 ? 1 : -1);
+    }
+
+    form.querySelectorAll('.date button').forEach(b => b.addEventListener('click', () => openPicker(b)));
+    dp.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closePicker));
+
+    dpPeriod.addEventListener('click', () => {
+      P.view = P.view === 'days' ? 'years' : 'days';
+      const f = render(); f && f.focus({ preventScroll: true });
+    });
+    $('#dpPrev').addEventListener('click', () => { if (P.view === 'months') { P.y--; render(-1); } else shiftMonth(-1); });
+    $('#dpNext').addEventListener('click', () => { if (P.view === 'months') { P.y++; render(1); } else shiftMonth(1); });
+
+    dpBody.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b || b.disabled) return;
+      if (b.dataset.y) { P.y = +b.dataset.y; P.view = 'months'; }
+      else if (b.dataset.m) { P.m = +b.dataset.m; P.view = 'days'; }
+      else if (b.dataset.d) return choose(+b.dataset.d);
+      const f = render(1); f && f.focus({ preventScroll: true });
+    });
+
+    // Teclado: setas navegam nos dias, Esc fecha
+    dp.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { e.preventDefault(); return closePicker(); }
+      if (P.view !== 'days' || !e.target.dataset.d) return;
+      const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const target = new Date(P.y, P.m, +e.target.dataset.d + step);
+      if (target.getMonth() !== P.m || target.getFullYear() !== P.y) shiftMonth(step > 0 ? 1 : -1);
+      const b = dpBody.querySelector(`[data-d="${target.getDate()}"]`);
+      if (b && !b.disabled) { dpBody.querySelectorAll('[data-d]').forEach(x => x.tabIndex = -1); b.tabIndex = 0; b.focus(); }
+    });
+
+    /* ---------- Peso: só números e vírgula ---------- */
+    $('#peso').addEventListener('input', e => {
+      e.target.value = e.target.value.replace(/[^0-9.,]/g, '').replace('.', ',').slice(0, 6);
+    });
+
+    /* ---------- Campos condicionais ---------- */
+    const reveals = [...form.querySelectorAll('.reveal')];
+    function isOn(rule) {
+      const [name, value] = rule.split('=');
+      return [...form.elements].some(el => el.name === name && el.value === value && el.checked);
+    }
+    function syncReveals(userAction) {
+      reveals.forEach(r => {
+        const open = isOn(r.dataset.when);
+        const was = r.classList.contains('open');
+        r.classList.toggle('open', open);
+        r.inert = !open;
+        if (open && !was && userAction) {
+          setTimeout(() => r.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'nearest' }), 360);
+        }
+      });
+    }
+
+    /* "Nenhuma" desmarca as outras e vice-versa */
+    form.addEventListener('change', e => {
+      const el = e.target;
+      if (el.name === 'doenca[]' && el.checked) {
+        const none = el.hasAttribute('data-none');
+        form.querySelectorAll('input[name="doenca[]"]').forEach(o => {
+          if (o !== el && (none || o.hasAttribute('data-none'))) o.checked = false;
+        });
+      }
+      if (el.id === 'nascimento') updateAge();
+      syncDates();
+      syncReveals(true);
+      save();
+    });
+    form.addEventListener('input', () => { syncDates(); save(); });
+
+    /* ---------- Salvar no aparelho ---------- */
+    function key(el) { return (el.type === 'checkbox' || el.type === 'radio') ? el.name + '::' + el.value : el.name; }
+
+    function save() {
+      try {
+        const values = {};
+        [...form.elements].forEach(el => {
+          if (!el.name || el.readOnly) return;
+          if (el.type === 'checkbox' || el.type === 'radio') { if (el.checked) values[key(el)] = true; }
+          else if (el.value) values[key(el)] = el.value;
+        });
+        localStorage.setItem(STORE, JSON.stringify({ step: current, values }));
+      } catch (_) {}
+    }
+
+    function load() {
+      try { return JSON.parse(localStorage.getItem(STORE)); } catch (_) { return null; }
+    }
+
+    function restore() {
+      const data = load();
+      if (!data || !data.values) return;
+      [...form.elements].forEach(el => {
+        if (!el.name || el.readOnly) return;
+        const v = data.values[key(el)];
+        if (el.type === 'checkbox' || el.type === 'radio') el.checked = !!v;
+        else if (typeof v === 'string') el.value = v;
+      });
+    }
+
+    /* ---------- Envio (Formspree, igual ao atual) ---------- */
+    function buildData() {
+      const map = new Map();
+      [...form.elements].forEach(el => {
+        if (!el.name || el.closest('.reveal:not(.open)')) return;
+        if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return;
+        const v = el.value.trim();
+        if (!v) return;
+        if (!map.has(el.name)) map.set(el.name, []);
+        map.get(el.name).push(v);
+      });
+
+      const outro = map.get('tempo_treino_outro');
+      if (map.get('tempo_treino')?.[0] === 'Outro' && outro) map.set('tempo_treino', ['Outro: ' + outro[0]]);
+      map.delete('tempo_treino_outro');
+
+      const fd = new FormData();
+      const nome = $('#nome').value.trim();
+      fd.append('_subject', 'Nova ficha de anamnese' + (nome ? ' - ' + nome : ''));
+      map.forEach((vals, name) => fd.append(name, vals.join(', ')));
+      return fd;
+    }
+
+    async function send() {
+      if (!validate(TOTAL)) return;
+      sendErr.hidden = true;
+      nextBtn.disabled = true;
+      nextLabel.textContent = 'Enviando...';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: buildData(),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        try { localStorage.removeItem(STORE); } catch (_) {}
+        await run(async () => {
+          done.scrollTop = 0;
+          play(done);
+          await fade(flow, done);
+          $('#doneTitle').focus({ preventScroll: true });
+        });
+      } catch (err) {
+        sendErr.hidden = false;
+      } finally {
+        nextBtn.disabled = false;
+        nextLabel.textContent = current === TOTAL ? 'Enviar ficha' : 'Continuar';
+      }
+    }
+
+    function next() {
+      if (busy || nextBtn.disabled) return;
+      if (!validate(current)) return;
+      if (current < TOTAL) goTo(current + 1);
+      else send();
+    }
+
+    // Enter no teclado avança (exceto em textarea)
+    form.addEventListener('submit', e => { e.preventDefault(); next(); });
+    form.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && e.target.tagName === 'INPUT' && !(e.target.type === 'checkbox' || e.target.type === 'radio')) {
+        e.preventDefault();
+        next();
+      }
+    });
+
+    /* ---------- Recomeçar ---------- */
+    function restart() {
+      run(async () => {
+        form.reset();
+        form.querySelectorAll('input[type="hidden"]').forEach(h => { h.value = ''; });
+        form.querySelectorAll('.invalid').forEach(f => f.classList.remove('invalid'));
+        updateAge(); syncDates(); syncReveals(false);
+        try { localStorage.removeItem(STORE); } catch (_) {}
+        showStepInstant(1);
+        play(intro);
+        await fade(done, intro);
+      });
+    }
+
+    /* ---------- Início ---------- */
+    $('#startBtn').addEventListener('click', start);
+    $('#backBtn').addEventListener('click', back);
+    nextBtn.addEventListener('click', next);
+    $('#restartBtn').addEventListener('click', restart);
+
+    restore();
+    updateAge(); syncDates(); syncReveals(false);
+    showStepInstant(1);
+    play(intro);
+  })();
   </script>
 </body>
 </html>

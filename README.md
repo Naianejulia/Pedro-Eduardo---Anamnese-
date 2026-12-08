@@ -78,7 +78,7 @@ O formulário é dividido em **5 seções organizadas logicamente** para facilit
  Contato
 Pedro Eduardo — Personal Trainer
 📍 CREF12/PE: 023186-G/PE
-📱 WhatsApp: (81) 98697-5496 
+📱 WhatsApp: (81) 99812-2972 
 📸 Instagram: @_pedroeduard0
 
  Desenvolvimento
