@@ -453,9 +453,10 @@
     .done h2:focus { outline: none; }
     .done p.lead { position: relative; z-index: 1; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.68); max-width: 320px; }
 
+    .timeline ol { list-style: none; }
     .timeline {
       position: relative; z-index: 1;
-      list-style: none; text-align: left;
+      text-align: left;
       width: 100%;
       background: #151515;
       border: 1px solid rgba(255,255,255,.1);
@@ -556,6 +557,201 @@
     .dp-list.years button { border: 1px solid var(--g2); }
     .dp-list .sel { border-color: var(--black) !important; }
 
+    /* ---------- MARCA / DICAS ---------- */
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+    .start-row { display: flex; align-items: center; gap: 20px; }
+    .kbd-hint { font-size: 13px; color: var(--muted); white-space: nowrap; }
+    .dark .kbd-hint { color: rgba(255,255,255,.5); }
+    kbd {
+      font: inherit; font-size: 12px; font-weight: 700;
+      border: 1px solid var(--g2); border-radius: 6px;
+      padding: 2px 7px; margin-left: 4px;
+      color: var(--black);
+    }
+    .dark kbd { border-color: rgba(255,255,255,.3); color: var(--white); }
+    .btn-outline { border: 1.5px solid var(--g2); color: var(--black); background: var(--white); }
+    .btn-outline svg { transform: scaleX(-1); }
+
+    /* Hover: escurece levemente (só onde existe mouse) */
+    @media (hover: hover) {
+      .opt .ui:hover { background: var(--g1); border-color: #D6D6D2; }
+      .opt input:checked + .ui:hover { background: #262626; border-color: #262626; }
+      .dark-block .pill .ui:hover { background: rgba(255,255,255,.08); }
+      .dark-block .pill input:checked + .ui:hover { background: var(--g2); border-color: var(--g2); }
+      .btn-black:hover { background: #262626; }
+      .btn-white:hover { background: var(--g2); }
+      .btn-outline:hover { background: var(--g1); border-color: #D6D6D2; }
+    }
+
+    @media (max-width: 1023px) { .desk-only { display: none !important; } }
+    @media (min-width: 1024px) { .mob-only { display: none !important; } }
+
+    /* ---------- TABLET (768–1023): layout do celular centralizado ---------- */
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .app { max-width: 560px; }
+    }
+
+    /* ---------- DESKTOP (1024+) ---------- */
+    @media (min-width: 1024px) {
+      :root { --dpad: max(56px, 8.3vw); }
+      body { background: var(--white); }
+      .app { max-width: none; box-shadow: none; }
+      .brand .logo { height: 40px; }
+
+      /* Abertura */
+      .intro { padding: 44px var(--dpad); }
+      .intro .wm { width: auto; max-width: none; height: 84vh; right: -2vw; top: 12vh; opacity: .08; }
+      .intro-body { position: static; margin: auto 0; max-width: 640px; padding-bottom: 40px; }
+      .intro-body > * { position: relative; z-index: 1; }
+      .intro h1 { font-size: clamp(72px, 7.2vw, 104px); line-height: .98; letter-spacing: -.045em; margin: 14px 0 26px; }
+      .intro p.lead { font-size: 18px; max-width: 500px; }
+      .chips { margin: 28px 0 40px; }
+      .start-row .btn { width: auto; padding: 0 34px; min-height: 58px; }
+      .intro .intro-body > .credit { position: absolute; left: var(--dpad); bottom: 40px; margin: 0; }
+
+      /* Etapas: barra lateral + formulário */
+      .flow { grid-template-columns: 420px minmax(0, 1fr); grid-template-rows: auto 1fr auto; }
+      .side {
+        grid-column: 1; grid-row: 1 / -1;
+        position: relative; overflow: hidden;
+        display: flex; flex-direction: column;
+        background: var(--black); color: var(--white);
+        padding: 44px 46px 40px;
+      }
+      .side .wm { width: 420px; top: auto; right: -150px; bottom: -70px; opacity: .06; }
+      .side .brand { position: relative; z-index: 1; }
+      .side-title { position: relative; z-index: 1; font-size: 36px; font-weight: 800; line-height: 1.05; letter-spacing: -.035em; margin-top: 64px; }
+      .side-meta { position: relative; z-index: 1; font-size: 13px; color: rgba(255,255,255,.5); margin-top: 8px; }
+      .side-steps { position: relative; z-index: 1; list-style: none; margin-top: 44px; display: grid; gap: 2px; }
+      .side-steps button {
+        display: flex; align-items: center; gap: 14px;
+        width: 100%; min-height: 44px;
+        font-size: 15px; text-align: left;
+        color: rgba(255,255,255,.35);
+        border-radius: 12px;
+        transition: color .2s var(--ease);
+      }
+      .sdot {
+        flex: none; width: 30px; height: 30px; border-radius: 999px;
+        border: 1.5px solid rgba(255,255,255,.2);
+        display: grid; place-items: center;
+        font-size: 12px; font-weight: 700;
+        transition: background .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease);
+      }
+      .sdot svg { width: 14px; height: 14px; display: none; }
+      .side-steps .is-done button { color: rgba(255,255,255,.82); cursor: pointer; }
+      .side-steps .is-done .sdot { background: var(--white); border-color: var(--white); color: var(--black); }
+      .side-steps .is-done .sdot svg { display: block; }
+      .side-steps .is-done .sdot b { display: none; }
+      .side-steps .is-current button { color: var(--white); font-weight: 700; cursor: default; }
+      .side-steps .is-current .sdot { border-color: var(--white); color: var(--white); }
+      .side-steps button:disabled { cursor: default; }
+      .side-steps .is-done button:hover { color: var(--white); }
+      .side .credit { position: relative; z-index: 1; margin-top: auto; justify-content: flex-start; }
+
+      .topbar, .stage, .cta { grid-column: 2; }
+      .topbar {
+        grid-row: 1;
+        display: flex; align-items: center; gap: 20px;
+        padding: 40px var(--fpad) 0;
+      }
+      .flow { --fpad: max(56px, calc((100% - 752px) / 2)); }
+      .step-of { font-size: 13px; font-weight: 700; white-space: nowrap; }
+      .topbar .bar { flex: 1; margin: 0; }
+      .saved {
+        display: inline-flex; align-items: center; gap: 6px;
+        font-size: 12.5px; color: var(--muted); white-space: nowrap;
+        transition: color .3s var(--ease);
+      }
+      .saved svg { width: 13px; height: 13px; }
+      .saved.flash { color: var(--black); }
+
+      .stage { grid-row: 2; }
+      .step { padding: 56px var(--fpad) 32px; }
+      .step > * { max-width: 640px; }
+      .title { font-size: 48px; letter-spacing: -.04em; }
+      .step-head { margin-bottom: 28px; }
+
+      .cta {
+        grid-row: 3;
+        display: flex; align-items: center; flex-wrap: wrap; gap: 12px;
+        padding: 20px var(--fpad) 40px;
+      }
+      .cta .btn { width: auto; padding: 0 28px; }
+      #nextBtn { min-width: 172px; }
+      .cta .kbd-hint { margin-left: 8px; }
+      .cta .send-err { flex-basis: 100%; order: -1; text-align: left; margin: 0; }
+      .cta .note { flex-basis: 100%; text-align: left; margin-top: 4px; }
+
+      /* Sim/Não numa linha só */
+      .habit {
+        display: grid; grid-template-columns: minmax(0, 1fr) 212px;
+        align-items: center; column-gap: 16px;
+        padding: 16px 18px;
+      }
+      .habit .label { margin: 0; }
+      .habit .reveal { grid-column: 1 / -1; }
+      .duo { max-width: 460px; }
+      .days { max-width: 480px; }
+
+      /* Ficha enviada */
+      .done {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 386px;
+        grid-template-rows: auto 1fr auto auto auto auto auto 1.2fr;
+        grid-template-areas:
+          "brand credit"
+          ". ."
+          "check card"
+          "eye card"
+          "title card"
+          "lead card"
+          "actions card"
+          ". .";
+        column-gap: 64px;
+        align-items: start;
+        text-align: left;
+        padding: 44px var(--dpad);
+      }
+      .done > .brand { grid-area: brand; }
+      .done > .credit { grid-area: credit; justify-self: end; margin: 0; }
+      .done .check { grid-area: check; margin: 0 0 30px; width: 108px; height: 108px; box-shadow: 0 0 0 16px rgba(255,255,255,.08), 0 0 0 32px rgba(255,255,255,.04); }
+      .done .check svg { width: 44px; height: 44px; }
+      .done > .eyebrow { grid-area: eye; }
+      .done h2 { grid-area: title; font-size: clamp(48px, 4.4vw, 62px); margin: 14px 0 16px; }
+      .done p.lead { grid-area: lead; font-size: 17px; max-width: 500px; }
+      .done-actions { grid-area: actions; display: flex; gap: 12px; margin-top: 34px; width: auto; }
+      .done-actions .btn { width: auto; padding: 0 28px; }
+      .rings { left: calc(var(--dpad) + 54px); top: 300px; }
+      .rings i:nth-child(1) { width: 380px; height: 380px; top: 0; }
+      .rings i:nth-child(2) { width: 580px; height: 580px; top: 0; }
+
+      .timeline { grid-area: card; align-self: center; grid-row: 3 / 8; margin: 0; padding: 30px; border-radius: 24px; }
+      .tl-head { color: rgba(255,255,255,.5); margin-bottom: 16px; }
+      .timeline li { position: relative; align-items: flex-start; padding: 0 0 26px; }
+      .timeline li:last-child { padding-bottom: 0; }
+      .timeline li:not(:last-child)::after {
+        content: ''; position: absolute; left: 15px; top: 36px; bottom: 4px;
+        width: 1px; background: rgba(255,255,255,.18);
+      }
+      .timeline .dot { width: 31px; height: 31px; font-size: 12px; }
+      .timeline li > span:last-child { padding-top: 4px; }
+      .timeline li.ok { font-weight: 700; }
+      .timeline small { display: block; font-size: 12.5px; font-weight: 400; color: rgba(255,255,255,.5); margin-top: 2px; }
+
+      /* Seletor de data: janela central */
+      .dp-sheet {
+        left: 50%; right: auto; bottom: auto; top: 50%;
+        width: 420px; border-radius: 28px;
+        padding: 26px 26px 22px;
+        opacity: 0;
+        transform: translate(-50%, calc(-50% + 24px));
+        transition: transform .38s var(--ease), opacity .25s var(--ease);
+      }
+      .dp.open .dp-sheet { transform: translate(-50%, -50%); opacity: 1; }
+      .dp-grab { display: none; }
+    }
+
     /* ---------- AJUSTES ---------- */
     @media (max-width: 350px) {
       :root { --pad: 18px; }
@@ -595,7 +791,7 @@
     <section class="screen dark intro" id="intro">
       <img class="wm on-dark" src="./img/Icon-new.png" alt="" aria-hidden="true">
       <div class="intro-top rise" style="--i:0">
-        <img class="logo on-dark" src="./img/Icon-new.png" alt="Pedro Eduardo">
+        <div class="brand"><img class="logo on-dark" src="./img/Icon-new.png" alt="Pedro Eduardo"><span class="desk-only">Pedro Eduardo</span></div>
         <span class="cref">CREF12/PE 023186-G/PE</span>
       </div>
 
@@ -607,9 +803,12 @@
           <span class="chip"><svg><use href="#i-clock"/></svg>3 minutos</span>
           <span class="chip"><svg><use href="#i-list"/></svg>7 etapas</span>
         </div>
-        <button type="button" class="btn btn-white rise" style="--i:5" id="startBtn">
-          Começar <svg class="arrow"><use href="#i-arrow"/></svg>
-        </button>
+        <div class="start-row rise" style="--i:5">
+          <button type="button" class="btn btn-white" id="startBtn">
+            Começar <svg class="arrow"><use href="#i-arrow"/></svg>
+          </button>
+          <span class="kbd-hint desk-only">ou pressione <kbd>Enter ↵</kbd></span>
+        </div>
         <div class="credit rise" style="--i:6">
           Desenvolvido por <img class="on-dark" src="./img/Jules.png" alt="Jules">
         </div>
@@ -618,15 +817,34 @@
 
     <!-- ================= ETAPAS ================= -->
     <section class="screen flow" id="flow" hidden>
-      <img class="wm" src="./img/Icon-new.png" alt="" aria-hidden="true">
+      <img class="wm mob-only" src="./img/Icon-new.png" alt="" aria-hidden="true">
+
+      <aside class="side desk-only" aria-label="Etapas">
+        <img class="wm on-dark" src="./img/Icon-new.png" alt="" aria-hidden="true">
+        <div class="brand"><img class="logo on-dark" src="./img/Icon-new.png" alt=""><span>Pedro Eduardo</span></div>
+        <h2 class="side-title">Ficha de<br>Anamnese</h2>
+        <p class="side-meta">3 minutos · 7 etapas</p>
+        <ol class="side-steps" id="sideSteps">
+          <li><button type="button" data-go="1"><span class="sdot"><svg><use href="#i-check"/></svg><b>1</b></span>Dados pessoais</button></li>
+          <li><button type="button" data-go="2"><span class="sdot"><svg><use href="#i-check"/></svg><b>2</b></span>Objetivos</button></li>
+          <li><button type="button" data-go="3"><span class="sdot"><svg><use href="#i-check"/></svg><b>3</b></span>Histórico</button></li>
+          <li><button type="button" data-go="4"><span class="sdot"><svg><use href="#i-check"/></svg><b>4</b></span>Planejamento</button></li>
+          <li><button type="button" data-go="5"><span class="sdot"><svg><use href="#i-check"/></svg><b>5</b></span>Hábitos</button></li>
+          <li><button type="button" data-go="6"><span class="sdot"><svg><use href="#i-check"/></svg><b>6</b></span>Patologias</button></li>
+          <li><button type="button" data-go="7"><span class="sdot"><svg><use href="#i-check"/></svg><b>7</b></span>Pagamento</button></li>
+        </ol>
+        <div class="credit">Desenvolvido por <img class="on-dark" src="./img/Jules.png" alt="Jules"></div>
+      </aside>
 
       <header class="topbar">
-        <div class="topbar-row">
+        <div class="topbar-row mob-only">
           <button type="button" class="back" id="backBtn" aria-label="Voltar"><svg><use href="#i-back"/></svg></button>
           <img class="logo" src="./img/Icon-new.png" alt="Pedro Eduardo">
           <span class="count" id="count" aria-live="polite">1/7</span>
         </div>
+        <span class="step-of desk-only" id="stepOf">Etapa 1 de 7</span>
         <div class="bar" role="progressbar" aria-valuemin="1" aria-valuemax="7" id="bar"><span id="barFill"></span></div>
+        <span class="saved desk-only" id="saved"><svg><use href="#i-check"/></svg>Salvo automaticamente</span>
       </header>
 
       <form class="stage" id="form" action="https://formspree.io/f/mvgrqebw" method="POST" novalidate>
@@ -913,9 +1131,11 @@
 
       <div class="cta">
         <p class="send-err" id="sendErr" role="alert" hidden>Não foi possível enviar agora. Confira sua internet e tente de novo.</p>
+        <button type="button" class="btn btn-outline desk-only" id="backBtn2"><svg><use href="#i-arrow"/></svg>Voltar</button>
         <button type="button" class="btn btn-black" id="nextBtn">
           <span id="nextLabel">Continuar</span> <svg class="arrow"><use href="#i-arrow"/></svg>
         </button>
+        <span class="kbd-hint desk-only">ou pressione <kbd>Enter ↵</kbd></span>
         <p class="note" id="privacy" hidden>Seus dados ficam só entre você e o seu professor.</p>
       </div>
     </section>
@@ -923,7 +1143,7 @@
     <!-- ================= 9. FICHA ENVIADA ================= -->
     <section class="screen dark done" id="done" hidden>
       <div class="rings" aria-hidden="true"><i></i><i></i></div>
-      <img class="logo on-dark rise" style="--i:0" src="./img/Icon-new.png" alt="Pedro Eduardo">
+      <div class="brand rise" style="--i:0"><img class="logo on-dark" src="./img/Icon-new.png" alt="Pedro Eduardo"><span class="desk-only">Pedro Eduardo</span></div>
 
       <div class="check" aria-hidden="true">
         <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -933,11 +1153,14 @@
       <h2 class="rise" style="--i:4" tabindex="-1" id="doneTitle">Tudo certo,<br>agora é com o Pedro!</h2>
       <p class="lead rise" style="--i:5">Sua ficha chegou pro seu professor. Ele vai analisar suas respostas e montar um treino sob medida pra você.</p>
 
-      <ol class="timeline">
-        <li class="ok"><span class="dot"><svg><use href="#i-check"/></svg></span>Ficha recebida</li>
-        <li><span class="dot">2</span>Análise do professor</li>
-        <li><span class="dot">3</span>Seu treino no app</li>
-      </ol>
+      <div class="timeline">
+        <p class="eyebrow tl-head desk-only">PRÓXIMOS PASSOS</p>
+        <ol>
+          <li class="ok"><span class="dot"><svg><use href="#i-check"/></svg></span><span>Ficha recebida<small class="desk-only">Agora mesmo</small></span></li>
+          <li><span class="dot">2</span><span>Análise do professor</span></li>
+          <li><span class="dot">3</span><span>Seu treino no app</span></li>
+        </ol>
+      </div>
 
       <div class="done-actions rise" style="--i:8">
         <a class="btn btn-white" href="https://wa.me/5581998122972" target="_blank" rel="noopener">
@@ -990,6 +1213,9 @@
     const sendErr = $('#sendErr'), privacy = $('#privacy');
 
     let current = 1;   // etapa atual (1..7)
+    let furthest = 1;  // etapa mais longe já alcançada
+    let screen = 'intro';
+    const sideItems = [...document.querySelectorAll('#sideSteps li')];
     let busy = false;
 
     /* ---------- Animações ---------- */
@@ -1036,6 +1262,16 @@
     /* ---------- Topo / barra / botão ---------- */
     function updateChrome() {
       $('#count').textContent = `${current}/${TOTAL}`;
+      $('#stepOf').textContent = `Etapa ${current} de ${TOTAL}`;
+      sideItems.forEach((li, i) => {
+        const n = i + 1;
+        const isCur = n === current, isDone = !isCur && n < furthest;
+        li.classList.toggle('is-current', isCur);
+        li.classList.toggle('is-done', isDone);
+        const b = li.querySelector('button');
+        b.disabled = !isDone;
+        if (isCur) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+      });
       $('#barFill').style.width = (current / TOTAL * 100) + '%';
       $('#bar').setAttribute('aria-valuenow', current);
       const last = current === TOTAL;
@@ -1054,7 +1290,10 @@
     function start() {
       run(async () => {
         const saved = load();
-        showStepInstant(saved && saved.step ? Math.min(Math.max(saved.step, 1), TOTAL) : 1);
+        const n = saved && saved.step ? Math.min(Math.max(saved.step, 1), TOTAL) : 1;
+        furthest = Math.max(n, Math.min((saved && saved.furthest) || 1, TOTAL));
+        showStepInstant(n);
+        screen = 'flow';
         const step = steps[current - 1];
         step.scrollTop = 0;
         play(step);
@@ -1067,6 +1306,7 @@
         const dir = n > current ? 1 : -1;
         const from = steps[current - 1], to = steps[n - 1];
         current = n;
+        furthest = Math.max(furthest, n);
         updateChrome();
         to.scrollTop = 0;
         play(to);
@@ -1077,7 +1317,7 @@
 
     function back() {
       if (current > 1) return goTo(current - 1);
-      run(async () => { play(intro); await slide(flow, intro, -1); });
+      run(async () => { screen = 'intro'; play(intro); await slide(flow, intro, -1); });
     }
 
     /* ---------- Validação ---------- */
@@ -1375,7 +1615,11 @@
           if (el.type === 'checkbox' || el.type === 'radio') { if (el.checked) values[key(el)] = true; }
           else if (el.value) values[key(el)] = el.value;
         });
-        localStorage.setItem(STORE, JSON.stringify({ step: current, values }));
+        localStorage.setItem(STORE, JSON.stringify({ step: current, furthest, values }));
+        const sv = $('#saved');
+        sv.classList.add('flash');
+        clearTimeout(save.t);
+        save.t = setTimeout(() => sv.classList.remove('flash'), 900);
       } catch (_) {}
     }
 
@@ -1432,6 +1676,7 @@
         try { localStorage.removeItem(STORE); } catch (_) {}
         await run(async () => {
           done.scrollTop = 0;
+          screen = 'done';
           play(done);
           await fade(flow, done);
           $('#doneTitle').focus({ preventScroll: true });
@@ -1451,14 +1696,45 @@
       else send();
     }
 
-    // Enter no teclado avança (exceto em textarea)
     form.addEventListener('submit', e => { e.preventDefault(); next(); });
-    form.addEventListener('keydown', e => {
-      if (e.key === 'Enter' && e.target.tagName === 'INPUT' && !(e.target.type === 'checkbox' || e.target.type === 'radio')) {
-        e.preventDefault();
-        next();
+
+    /* ---------- Atalhos de teclado ----------
+       Enter avança · S/N escolhe Sim/Não · Tab navega (nativo) */
+    document.addEventListener('keydown', e => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+      if (dp.classList.contains('open')) return;
+      const t = e.target;
+      const tag = t.tagName;
+      const typing = tag === 'TEXTAREA' || (tag === 'INPUT' && !['checkbox', 'radio', 'hidden'].includes(t.type));
+
+      if (e.key === 'Enter') {
+        if (tag === 'TEXTAREA' || tag === 'BUTTON' || tag === 'A' || e.repeat) return;
+        if (screen === 'intro') { e.preventDefault(); start(); }
+        else if (screen === 'flow') { e.preventDefault(); next(); }
+        return;
       }
+
+      if (screen !== 'flow' || typing) return;
+      const k = e.key.toLowerCase();
+      if (k !== 's' && k !== 'n') return;
+      const step = steps[current - 1];
+      const groups = [...step.querySelectorAll('.yn, .duo')];
+      const group = t.closest('.yn, .duo') || groups.find(g => !g.querySelector('input:checked')) || (groups.length === 1 ? groups[0] : null);
+      if (!group) return;
+      const input = group.querySelector(`input[value="${k === 's' ? 'Sim' : 'Não'}"]`);
+      if (!input) return;
+      e.preventDefault();
+      if (!input.checked) input.click();
+      input.focus({ preventScroll: true });
     });
+
+    /* Barra lateral: voltar para uma etapa já feita */
+    sideItems.forEach((li, i) => li.querySelector('button').addEventListener('click', () => {
+      const n = i + 1;
+      if (n === current || n >= furthest || busy) return;
+      if (n > current && !validate(current)) return;
+      goTo(n);
+    }));
 
     /* ---------- Recomeçar ---------- */
     function restart() {
@@ -1468,7 +1744,9 @@
         form.querySelectorAll('.invalid').forEach(f => f.classList.remove('invalid'));
         updateAge(); syncDates(); syncReveals(false);
         try { localStorage.removeItem(STORE); } catch (_) {}
+        furthest = 1;
         showStepInstant(1);
+        screen = 'intro';
         play(intro);
         await fade(done, intro);
       });
@@ -1477,6 +1755,7 @@
     /* ---------- Início ---------- */
     $('#startBtn').addEventListener('click', start);
     $('#backBtn').addEventListener('click', back);
+    $('#backBtn2').addEventListener('click', back);
     nextBtn.addEventListener('click', next);
     $('#restartBtn').addEventListener('click', restart);
 
